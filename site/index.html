@@ -27,6 +27,7 @@
     font-size:16px; line-height:1.65; letter-spacing:-.01em; word-break:keep-all; -webkit-font-smoothing:antialiased; transition:background-color .3s, color .3s; }
   a { color:inherit; text-decoration:none; }
   :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  .quiet:focus-visible { outline:none; } /* 마우스나 터치로 누른 뒤에는 테두리를 남기지 않는다. 키보드로 옮기면 다시 보인다. */
 
   /* nav */
   .nav { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:50; display:flex; align-items:center; gap:clamp(12px,2vw,28px);
@@ -106,10 +107,10 @@
     background-image:radial-gradient(circle at 50% 38%, var(--fg) 0 17%, transparent 17.5%), radial-gradient(ellipse 46% 34% at 50% 100%, var(--fg) 0 99%, transparent 100%); }
   .member { display:block; width:100%; text-align:left; background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; border-radius:16px; }
   .member .face { position:relative; transition:transform .3s cubic-bezier(.2,.7,.2,1); }
-  .member:hover .face, .member:focus-visible .face { transform:translateY(-6px); }
+  .member:hover .face, .member:focus-visible:not(.quiet) .face { transform:translateY(-6px); }
   .member .plus { position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
     background:var(--surface); color:var(--ink); font-size:20px; line-height:1; transition:background-color .2s, color .2s; }
-  .member:hover .plus, .member:focus-visible .plus { background:var(--accent); color:var(--accent-ink); }
+  .member:hover .plus, .member:focus-visible:not(.quiet) .plus { background:var(--accent); color:var(--accent-ink); }
   .m-name { display:block; font-size:17px; font-weight:700; margin-top:12px; line-height:1.4; }
   .m-role { display:block; color:var(--muted); font-size:15px; }
   @media (max-width:800px) { .team-grid { grid-template-columns:repeat(2,1fr); } }
@@ -310,8 +311,19 @@
   }
   grid.addEventListener('click', function (ev) {
     var b = ev.target.closest('.member'); if (!b) return;
-    fill(+b.dataset.i); dlg.showModal();
+    fill(+b.dataset.i);
+    // ev.detail이 0이면 키보드(Enter, Space)로 누른 것이다. 그때는 포커스 테두리를 그대로 둔다.
+    if (ev.detail > 0) { quiet(b); quiet(document.getElementById('pfClose')); }
+    dlg.showModal();
   });
+  function quiet(el) { el.classList.add('quiet'); }
+  function loud(el) { if (el) el.classList.remove('quiet'); }
+  // 테두리를 다시 보여 주는 때: Tab으로 옮길 때, 창이 닫힐 때(닫기 버튼), 카드에서 포커스가 떠날 때.
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Tab') Array.prototype.forEach.call(document.querySelectorAll('.quiet'), loud);
+  }, true);
+  dlg.addEventListener('close', function () { loud(document.getElementById('pfClose')); });
+  grid.addEventListener('focusout', function (ev) { if (!dlg.open) loud(ev.target.closest('.member')); });
   document.getElementById('pfClose').addEventListener('click', function () { dlg.close(); });
   document.getElementById('pfPrev').addEventListener('click', function () { fill(cur - 1); });
   document.getElementById('pfNext').addEventListener('click', function () { fill(cur + 1); });
