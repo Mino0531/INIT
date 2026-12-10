@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entropy 메인 페이지 시안</title>
-<meta name="claude:search" content="Entropy 동아리 웹사이트의 메인 페이지 디자인 시안입니다. 스크롤하면 흩어져 있던 사진 카드가 한 줄로 정렬되어 좌우로 흐르고, 이어서 소개, 작업물, 팀, 연혁, 연락처 구역을 볼 수 있습니다. 팀원 카드를 누르면 수상 경력과 사진이 담긴 프로필 창이 열립니다. 차가운 흰 바탕에 코발트 블루를 쓴 랜딩 페이지 목업이며 어두운 화면 전환 버튼이 있습니다. 사진과 문구는 모두 예시입니다.">
+<title>INIT 메인 페이지 시안</title>
+<meta name="claude:search" content="INIT 동아리 웹사이트의 메인 페이지 디자인 시안입니다. 스크롤하면 흩어져 있던 사진 카드가 한 줄로 정렬되어 좌우로 흐르고, 이어서 소개, 작업물, 팀, 연혁, 연락처 구역을 볼 수 있습니다. 팀원 카드를 누르면 수상 경력과 사진이 담긴 프로필 창이 열립니다. 차가운 흰 바탕에 코발트 블루를 쓴 랜딩 페이지 목업이며 어두운 화면 전환 버튼이 있습니다. 사진과 문구는 모두 예시입니다.">
 <!-- 동아리 이름은 scripts/rename.sh가 아래 두 줄을 읽어서 페이지 전체에서 한 번에 바꿉니다. 직접 고치지 마세요. -->
-<meta name="site:name" content="Entropy">
-<meta name="site:topic" content="Entropy는">
+<meta name="site:name" content="INIT">
+<meta name="site:topic" content="INIT은">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -59,7 +59,7 @@
   .meter { position:absolute; left:var(--edge); bottom:5vh; z-index:3; display:flex; align-items:center; gap:14px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
   .meter { white-space:nowrap; }
   @media (max-width:640px) { .meter i { width:56px; } }
-  .meter b { font-size:15px; color:var(--ink); font-weight:700; min-width:2.6em; }
+  .meter b { font-size:15px; color:var(--ink); font-weight:700; min-width:3em; }
   .meter i { width:120px; height:3px; background:var(--line); border-radius:2px; overflow:hidden; }
   .meter em { display:block; height:100%; background:var(--accent); transform-origin:left; }
 
@@ -164,7 +164,7 @@
   .foot-links { display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:15px; }
   .foot-links .mail { background:var(--accent-ink); color:var(--accent); padding:12px 22px; border-radius:999px; font-weight:700; }
   .foot-links a:not(.mail) { text-decoration:underline; text-underline-offset:4px; padding:0 6px; }
-  .wordmark { font-size:25.5vw; font-weight:800; letter-spacing:-.065em; line-height:.78; margin:clamp(20px,4vh,48px) 0 -0.13em -0.02em; user-select:none; }
+  .wordmark { font-size:31vw; font-weight:800; letter-spacing:-.04em; line-height:.78; margin:clamp(20px,4vh,48px) 0 -0.045em -0.03em; user-select:none; }
   .legal { display:flex; justify-content:space-between; font-size:13px; opacity:.8; margin-top:clamp(40px,8vh,90px); padding-top:16px; border-top:1px solid color-mix(in srgb, var(--accent-ink) 30%, transparent); }
 
   .sample { position:fixed; left:16px; bottom:16px; z-index:60; font-size:12px; background:var(--ink); color:var(--bg); padding:6px 12px; border-radius:999px; opacity:.88; }
@@ -173,7 +173,7 @@
 <body>
 
 <header class="nav">
-  <a class="mark" href="#top">Entropy</a>
+  <a class="mark" href="#top">INIT</a>
   <ul>
     <li><a href="#work">작업물</a></li>
     <li><a href="#team">팀</a></li>
@@ -188,19 +188,19 @@
     <div class="pin">
       <div class="hero-copy">
         <h1>흩어진 아이디어를<br>돌아가는 제품으로.</h1>
-        <p>Entropy는 개발과 창업을 함께하는 팀입니다.</p>
+        <p>INIT은 개발과 창업을 함께하는 팀입니다.</p>
       </div>
       <div class="row-copy">
         <h2>지금까지 해 온 것들</h2>
         <p>수상, 발표, 출시의 순간을 모았습니다. 사진에 커서를 올리면 가운데에 크게 보입니다.</p>
       </div>
       <div class="photos"></div>
-      <div class="meter" aria-hidden="true"><span>무질서도</span><b id="mval">1.00</b><i><em id="mbar"></em></i><span id="mhint">스크롤하면 정렬됩니다</span></div>
+      <div class="meter" aria-hidden="true"><span>초기화</span><b id="mval">0%</b><i><em id="mbar"></em></i><span id="mhint">스크롤하면 시작됩니다</span></div>
     </div>
   </section>
 
   <section class="sec about">
-    <p class="say">Entropy는 개발과 창업에 관심 있는 사람들이 모여, 머릿속 아이디어를 실제로 쓰이는 서비스로 만들어 내놓는 동아리입니다.</p>
+    <p class="say">INIT은 개발과 창업에 관심 있는 사람들이 모여, 머릿속 아이디어를 실제로 쓰이는 서비스로 만들어 내놓는 동아리입니다.</p>
     <dl>
       <div><dt>개발</dt><dd>기획부터 배포까지 직접 만듭니다.</dd></div>
       <div><dt>창업</dt><dd>만든 것을 사용자에게 내놓고 검증합니다.</dd></div>
@@ -237,7 +237,7 @@
       <li><time>2026.08</time><span>데모데이 발표 내용이 들어갑니다</span><em>발표</em></li>
       <li><time>2026.05</time><span>서비스 출시 내용이 들어갑니다</span><em>출시</em></li>
       <li><time>2025.12</time><span>창업 경진대회 내용이 들어갑니다</span><em>수상</em></li>
-      <li><time>2025.03</time><span>Entropy 시작</span><em>창립</em></li>
+      <li><time>2025.03</time><span>INIT 시작</span><em>창립</em></li>
     </ol>
   </section>
 </main>
@@ -247,8 +247,8 @@
     <p>함께 만들고 싶은 것이 있다면 연락 주세요.</p>
     <div class="foot-links"><a class="mail" href="#contact">메일 보내기</a><a href="#contact">GitHub</a><a href="#contact">Instagram</a></div>
   </div>
-  <div class="legal"><span>© 2026 Entropy</span><span>Seoul</span></div>
-  <div class="wordmark" aria-hidden="true">Entropy</div>
+  <div class="legal"><span>© 2026 INIT</span><span>Seoul</span></div>
+  <div class="wordmark" aria-hidden="true">INIT</div>
 </footer>
 
 <dialog class="profile" id="profile" aria-labelledby="pfName">
@@ -385,9 +385,9 @@
     copy.style.opacity = 1 - clamp(q * 2.4);
     copy.style.transform = 'translateY(' + (-q * 30) + 'px)';
     rowCopy.style.opacity = clamp((q - .6) / .4);
-    mval.textContent = (1 - e).toFixed(2);
-    mbar.style.transform = 'scaleX(' + (1 - e) + ')';
-    mhint.textContent = q >= .999 ? '정렬됨' : '스크롤하면 정렬됩니다';
+    mval.textContent = Math.round(e * 100) + '%';
+    mbar.style.transform = 'scaleX(' + e + ')';
+    mhint.textContent = q >= .999 ? '준비 완료' : '스크롤하면 시작됩니다';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
