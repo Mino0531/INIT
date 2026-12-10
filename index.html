@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy 메인 페이지 시안</title>
+<meta name="claude:search" content="Entropy 동아리 웹사이트의 메인 페이지 디자인 시안입니다. 스크롤하면 흩어져 있던 사진 카드가 한 줄로 정렬되어 좌우로 흐르고, 이어서 소개, 작업물, 팀, 연혁, 연락처 구역을 볼 수 있습니다. 팀원 카드를 누르면 수상 경력과 사진이 담긴 프로필 창이 열립니다. 차가운 흰 바탕에 코발트 블루를 쓴 랜딩 페이지 목업이며 어두운 화면 전환 버튼이 있습니다. 사진과 문구는 모두 예시입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg:#f4f5f8; --surface:#ffffff; --ink:#12142b; --muted:#666b85; --line:#d9dce8;
+    --accent:#2740ff; --accent-ink:#ffffff;
+    --p1:#dfe4ff; --p2:#2740ff; --p3:#12142b; --p4:#c3ccf7; --p5:#e8eaf2; --p6:#8c9af2;
+    --edge:clamp(20px,6vw,96px);
+  }
+  [data-theme="dark"] {
+    --bg:#0b0d1c; --surface:#171a30; --ink:#eef0fa; --muted:#9aa0bd; --line:#272b47;
+    --accent:#7587ff; --accent-ink:#0b0d1c;
+    --p1:#1d2350; --p2:#7587ff; --p3:#eef0fa; --p4:#2b3373; --p5:#171a30; --p6:#4a59c9;
+  }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font-family:"Wanted Sans Variable","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+    font-size:17px; line-height:1.6; word-break:keep-all; -webkit-font-smoothing:antialiased; transition:background-color .3s, color .3s; }
+  a { color:inherit; text-decoration:none; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+
+  /* nav */
+  .nav { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:50; display:flex; align-items:center; gap:clamp(12px,2vw,28px);
+    padding:6px 6px 6px 20px; border:1px solid var(--line); border-radius:999px; white-space:nowrap;
+    background:color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4); }
+  .nav .mark { font-weight:800; font-size:17px; letter-spacing:-.03em; }
+  .nav ul { display:flex; gap:clamp(12px,1.6vw,24px); list-style:none; padding:0; font-size:14px; color:var(--muted); }
+  .nav ul a:hover { color:var(--ink); }
+  .nav .theme { width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; font-size:15px; line-height:1; }
+  .nav .cta { padding:8px 16px; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-size:14px; font-weight:600; }
+  @media (max-width:640px) { .nav ul { display:none; } }
+
+  /* hero */
+  .hero { height:280vh; position:relative; }
+  .pin { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; --pw:clamp(170px,22vw,320px); }
+  .hero-copy { position:absolute; left:var(--edge); bottom:15vh; z-index:3; }
+  .hero h1 { font-size:clamp(40px,6.4vw,104px); font-weight:800; letter-spacing:-.045em; line-height:1.08; }
+  .hero-copy p { margin-top:1.1em; font-size:clamp(16px,1.3vw,20px); color:var(--muted); max-width:32ch; }
+  .row-copy { position:absolute; left:var(--edge); top:14vh; z-index:3; opacity:0; }
+  .row-copy h2 { font-size:clamp(28px,3.4vw,52px); font-weight:800; letter-spacing:-.04em; line-height:1.15; }
+  .row-copy p { color:var(--muted); margin-top:.4em; }
+  .photo { position:absolute; left:50%; top:50%; width:var(--pw); will-change:transform; }
+  .photo .ph { height:calc(var(--pw) * .72); border-radius:14px; background:var(--c); position:relative; overflow:hidden;
+    box-shadow:0 1px 2px rgba(18,20,43,.08), 0 calc(18px + 14px * var(--lift,0)) calc(36px + 24px * var(--lift,0)) -20px rgba(18,20,43,calc(.3 + .25 * var(--lift,0))); }
+  .photo .ph::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg, rgba(255,255,255,.22), transparent 55%); }
+  .photo figcaption { position:absolute; top:100%; left:0; transform:scale(var(--capscale,1)); transform-origin:left top; padding-top:12px; font-size:14px; line-height:1.4; opacity:var(--cap,0); white-space:nowrap; }
+  .photo figcaption b { display:block; font-weight:600; }
+  .photo figcaption span { color:var(--muted); font-size:13px; }
+  .meter { position:absolute; left:var(--edge); bottom:5vh; z-index:3; display:flex; align-items:center; gap:14px; font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .meter { white-space:nowrap; }
+  @media (max-width:640px) { .meter i { width:56px; } }
+  .meter b { font-size:15px; color:var(--ink); font-weight:700; min-width:2.6em; }
+  .meter i { width:120px; height:3px; background:var(--line); border-radius:2px; overflow:hidden; }
+  .meter em { display:block; height:100%; background:var(--accent); transform-origin:left; }
+
+  /* shared section */
+  .sec { padding:clamp(80px,14vh,160px) var(--edge) 0; }
+  .sec-head { display:flex; justify-content:space-between; align-items:baseline; gap:24px; flex-wrap:wrap; margin-bottom:clamp(28px,5vh,56px); }
+  .sec-head h2 { font-size:clamp(32px,4.4vw,64px); font-weight:800; letter-spacing:-.04em; line-height:1.1; }
+  .sec-head p, .sec-head a { color:var(--muted); font-size:16px; }
+  .sec-head a { text-decoration:underline; text-underline-offset:4px; }
+  .sec-head a:hover { color:var(--ink); }
+
+  /* about */
+  .about { display:grid; grid-template-columns:7fr 4fr; gap:clamp(32px,6vw,96px); align-items:end; }
+  .about .say { font-size:clamp(24px,3.1vw,44px); font-weight:600; letter-spacing:-.03em; line-height:1.38; max-width:20em; }
+  .about dl { display:grid; gap:28px; }
+  .about dt { font-weight:700; font-size:18px; margin-bottom:4px; }
+  .about dd { color:var(--muted); font-size:16px; }
+  @media (max-width:800px) { .about { grid-template-columns:1fr; } }
+
+  /* work */
+  .work-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(16px,2vw,28px); row-gap:clamp(36px,6vh,64px); }
+  .work-item { grid-column:span 12; display:block; }
+  .work-item.w7 { grid-column:span 7; }
+  .work-item.w5 { grid-column:span 5; }
+  .shot { border-radius:20px; background:var(--c); overflow:hidden; display:grid; place-items:center; aspect-ratio:21/9; }
+  .w7 .shot { aspect-ratio:7/5; }
+  .w5 .shot { aspect-ratio:1/1; }
+  .ui { width:46%; aspect-ratio:16/10; background:var(--surface); border-radius:10px; padding:5%; display:grid; gap:9%; align-content:start;
+    box-shadow:0 24px 50px -22px rgba(18,20,43,.55); transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+  .ui.phone { width:27%; aspect-ratio:9/17; border-radius:18px; padding:9% 7%; gap:5%; }
+  .ui span { height:8px; border-radius:4px; background:var(--line); }
+  .ui span:nth-child(1) { width:40%; background:var(--accent); }
+  .ui span:nth-child(2) { width:82%; }
+  .ui span:nth-child(3) { width:62%; }
+  .work-item:hover .ui, .work-item:focus-visible .ui { transform:translateY(-8px); }
+  .work-meta { display:flex; justify-content:space-between; gap:16px; margin-top:16px; }
+  .work-meta h3 { font-size:22px; font-weight:700; letter-spacing:-.02em; line-height:1.3; }
+  .work-meta p { color:var(--muted); font-size:15px; }
+  .work-meta time { color:var(--muted); font-size:15px; font-variant-numeric:tabular-nums; }
+  @media (max-width:800px) { .work-item.w7, .work-item.w5 { grid-column:span 12; } .shot, .w7 .shot, .w5 .shot { aspect-ratio:4/3; } }
+
+  /* team */
+  .team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(16px,2vw,28px); row-gap:36px; }
+  .face { aspect-ratio:4/5; border-radius:16px; --fg:color-mix(in srgb, var(--ink) 16%, transparent); background-color:var(--p1);
+    background-image:radial-gradient(circle at 50% 38%, var(--fg) 0 17%, transparent 17.5%), radial-gradient(ellipse 46% 34% at 50% 100%, var(--fg) 0 99%, transparent 100%); }
+  .member { display:block; width:100%; text-align:left; background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; border-radius:16px; }
+  .member .face { position:relative; transition:transform .3s cubic-bezier(.2,.7,.2,1); }
+  .member:hover .face, .member:focus-visible .face { transform:translateY(-6px); }
+  .member .plus { position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+    background:var(--surface); color:var(--ink); font-size:20px; line-height:1; transition:background-color .2s, color .2s; }
+  .member:hover .plus, .member:focus-visible .plus { background:var(--accent); color:var(--accent-ink); }
+  .m-name { display:block; font-size:18px; font-weight:700; margin-top:12px; line-height:1.3; }
+  .m-role { display:block; color:var(--muted); font-size:15px; }
+  @media (max-width:800px) { .team-grid { grid-template-columns:repeat(2,1fr); } }
+
+  /* profile dialog */
+  .profile { border:0; padding:0; margin:auto; background:var(--surface); color:var(--ink); border-radius:24px; overflow:hidden;
+    width:min(940px, calc(100vw - 32px)); max-height:min(88vh, 780px); box-shadow:0 40px 100px -30px rgba(18,20,43,.6); }
+  .profile[open] { display:flex; flex-direction:column; animation:pfIn .28s cubic-bezier(.2,.7,.2,1); }
+  .profile::backdrop { background:color-mix(in srgb, #12142b 55%, transparent); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); animation:pfFade .28s; }
+  @keyframes pfIn { from { opacity:0; transform:translateY(16px) scale(.98); } }
+  @keyframes pfFade { from { opacity:0; } }
+  .pf-body { display:grid; grid-template-columns:5fr 7fr; gap:clamp(20px,3vw,40px); padding:clamp(20px,3vw,36px); overflow-y:auto; }
+  .pf-photo { position:sticky; top:0; align-self:start; }
+  .pf-info { min-width:0; padding-right:36px; }
+  .pf-role { color:var(--accent); font-weight:600; font-size:15px; }
+  .pf-info h3 { font-size:clamp(28px,3.4vw,44px); font-weight:800; letter-spacing:-.04em; line-height:1.15; margin:2px 0 12px; }
+  .pf-intro { color:var(--muted); max-width:34ch; }
+  .pf-info h4 { font-size:15px; font-weight:700; margin:28px 0 8px; }
+  .pf-awards { list-style:none; padding:0; }
+  .pf-awards li { display:grid; grid-template-columns:4.2em 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--line); font-size:16px; }
+  .pf-awards time { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .pf-awards .none { display:block; color:var(--muted); }
+  .pf-gallery { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; border-radius:12px; }
+  .pf-gallery div { flex:0 0 46%; aspect-ratio:4/3; border-radius:12px; scroll-snap-align:start; }
+  .pf-links { margin-top:24px; display:flex; gap:16px; font-size:15px; color:var(--muted); }
+  .pf-links span { text-decoration:underline; text-underline-offset:4px; }
+  .pf-close { position:absolute; top:14px; right:14px; z-index:2; width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
+    background:var(--surface); color:var(--ink); cursor:pointer; font-size:14px; line-height:1; }
+  .pf-nav { display:flex; justify-content:space-between; border-top:1px solid var(--line); padding:10px clamp(20px,3vw,36px); }
+  .pf-nav button { background:none; border:0; color:var(--muted); font:inherit; font-size:14px; cursor:pointer; padding:6px 0; }
+  .pf-nav button:hover { color:var(--ink); }
+  @media (max-width:700px) {
+    .profile { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; border-radius:0; margin:0; }
+    .pf-body { grid-template-columns:1fr; }
+    .pf-photo { position:static; aspect-ratio:4/3; }
+    .pf-info { padding-right:0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .profile[open], .profile::backdrop { animation:none; } .member .face { transition:none; } }
+
+  /* history */
+  .history ol { list-style:none; padding:0; }
+  .history li { display:grid; grid-template-columns:7em 1fr auto; gap:16px; align-items:baseline; padding:20px 0; border-top:1px solid var(--line); font-size:18px; }
+  .history li:last-child { border-bottom:1px solid var(--line); }
+  .history time { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .history em { font-style:normal; font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 10px; }
+
+  /* footer */
+  footer { margin-top:clamp(96px,16vh,180px); background:var(--accent); color:var(--accent-ink); padding:clamp(56px,10vh,110px) var(--edge) 0; overflow:hidden; }
+  .foot-top { display:flex; justify-content:space-between; align-items:flex-end; gap:32px; flex-wrap:wrap; }
+  .foot-top p { font-size:clamp(24px,3vw,44px); font-weight:700; letter-spacing:-.03em; line-height:1.3; max-width:16em; }
+  .foot-links { display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:15px; }
+  .foot-links .mail { background:var(--accent-ink); color:var(--accent); padding:12px 22px; border-radius:999px; font-weight:700; }
+  .foot-links a:not(.mail) { text-decoration:underline; text-underline-offset:4px; padding:0 6px; }
+  .wordmark { font-size:25.5vw; font-weight:800; letter-spacing:-.065em; line-height:.78; margin:clamp(20px,4vh,48px) 0 -0.13em -0.02em; user-select:none; }
+  .legal { display:flex; justify-content:space-between; font-size:13px; opacity:.8; margin-top:clamp(40px,8vh,90px); padding-top:16px; border-top:1px solid color-mix(in srgb, var(--accent-ink) 30%, transparent); }
+
+  .sample { position:fixed; left:16px; bottom:16px; z-index:60; font-size:12px; background:var(--ink); color:var(--bg); padding:6px 12px; border-radius:999px; opacity:.88; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="mark" href="#top">Entropy</a>
+  <ul>
+    <li><a href="#work">작업물</a></li>
+    <li><a href="#team">팀</a></li>
+    <li><a href="#history">연혁</a></li>
+  </ul>
+  <button class="theme" id="theme" aria-label="어두운 화면으로 전환">◐</button>
+  <a class="cta" href="#contact">연락하기</a>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="pin">
+      <div class="hero-copy">
+        <h1>흩어진 아이디어를<br>돌아가는 제품으로.</h1>
+        <p>Entropy는 개발과 창업을 함께하는 팀입니다.</p>
+      </div>
+      <div class="row-copy">
+        <h2>지금까지 해 온 것들</h2>
+        <p>수상, 발표, 출시의 순간을 모았습니다. 사진에 커서를 올리면 가운데에 크게 보입니다.</p>
+      </div>
+      <div class="photos"></div>
+      <div class="meter" aria-hidden="true"><span>무질서도</span><b id="mval">1.00</b><i><em id="mbar"></em></i><span id="mhint">스크롤하면 정렬됩니다</span></div>
+    </div>
+  </section>
+
+  <section class="sec about">
+    <p class="say">Entropy는 개발과 창업에 관심 있는 사람들이 모여, 머릿속 아이디어를 실제로 쓰이는 서비스로 만들어 내놓는 동아리입니다.</p>
+    <dl>
+      <div><dt>개발</dt><dd>기획부터 배포까지 직접 만듭니다.</dd></div>
+      <div><dt>창업</dt><dd>만든 것을 사용자에게 내놓고 검증합니다.</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="sec-head"><h2>작업물</h2><a href="#work">작업물 전체 보기</a></div>
+    <div class="work-grid">
+      <a class="work-item" href="#work">
+        <div class="shot" style="--c:var(--p2)"><div class="ui"><span></span><span></span><span></span></div></div>
+        <div class="work-meta"><div><h3>프로젝트 이름</h3><p>이 프로젝트가 무엇인지 한 줄로 소개합니다.</p></div><time>2026</time></div>
+      </a>
+      <a class="work-item w7" href="#work">
+        <div class="shot" style="--c:var(--p1)"><div class="ui"><span></span><span></span><span></span></div></div>
+        <div class="work-meta"><div><h3>프로젝트 이름</h3><p>이 프로젝트가 무엇인지 한 줄로 소개합니다.</p></div><time>2026</time></div>
+      </a>
+      <a class="work-item w5" href="#work">
+        <div class="shot" style="--c:var(--p3)"><div class="ui phone"><span></span><span></span><span></span></div></div>
+        <div class="work-meta"><div><h3>프로젝트 이름</h3><p>이 프로젝트가 무엇인지 한 줄로 소개합니다.</p></div><time>2025</time></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="sec-head"><h2>팀</h2><p>카드를 누르면 프로필이 열립니다</p></div>
+    <div class="team-grid" id="teamGrid"></div>
+  </section>
+
+  <section class="sec history" id="history">
+    <div class="sec-head"><h2>연혁</h2><p>언제 무엇을 했는지</p></div>
+    <ol>
+      <li><time>2026.11</time><span>해커톤 수상 내용이 들어갑니다</span><em>수상</em></li>
+      <li><time>2026.08</time><span>데모데이 발표 내용이 들어갑니다</span><em>발표</em></li>
+      <li><time>2026.05</time><span>서비스 출시 내용이 들어갑니다</span><em>출시</em></li>
+      <li><time>2025.12</time><span>창업 경진대회 내용이 들어갑니다</span><em>수상</em></li>
+      <li><time>2025.03</time><span>Entropy 시작</span><em>창립</em></li>
+    </ol>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="foot-top">
+    <p>함께 만들고 싶은 것이 있다면 연락 주세요.</p>
+    <div class="foot-links"><a class="mail" href="#contact">메일 보내기</a><a href="#contact">GitHub</a><a href="#contact">Instagram</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Entropy</span><span>Seoul</span></div>
+  <div class="wordmark" aria-hidden="true">Entropy</div>
+</footer>
+
+<dialog class="profile" id="profile" aria-labelledby="pfName">
+  <button class="pf-close" id="pfClose" type="button" aria-label="프로필 닫기">✕</button>
+  <div class="pf-body">
+    <div class="pf-photo face" id="pfFace"></div>
+    <div class="pf-info">
+      <p class="pf-role" id="pfRole"></p>
+      <h3 id="pfName"></h3>
+      <p class="pf-intro" id="pfIntro"></p>
+      <h4>수상 경력</h4>
+      <ol class="pf-awards" id="pfAwards"></ol>
+      <h4>사진</h4>
+      <div class="pf-gallery" id="pfGallery" tabindex="0" aria-label="사진 모음"></div>
+      <p class="pf-links"><span>GitHub</span><span>Instagram</span></p>
+    </div>
+  </div>
+  <div class="pf-nav"><button id="pfPrev" type="button">이전 팀원</button><button id="pfNext" type="button">다음 팀원</button></div>
+</dialog>
+
+<div class="sample">시안입니다. 사진, 문구, 이름, 날짜는 모두 예시입니다.</div>
+
+<script>
+(function () {
+  // theme toggle
+  var root = document.documentElement, tbtn = document.getElementById('theme');
+  tbtn.addEventListener('click', function () {
+    var dark = root.dataset.theme !== 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    tbtn.setAttribute('aria-label', dark ? '밝은 화면으로 전환' : '어두운 화면으로 전환');
+  });
+
+  // team cards open a profile dialog
+  var roles = ['대표','프론트엔드','백엔드','디자인','기획','AI','백엔드','프론트엔드'];
+  var tints = ['--p1','--p4','--p5','--p1','--p5','--p1','--p4','--p5'];
+  var sampleAwards = [['2026','해커톤 수상 내용이 들어갑니다'],['2026','데모데이 수상 내용이 들어갑니다'],['2025','창업 경진대회 수상 내용이 들어갑니다']];
+  var team = roles.map(function (r, i) {
+    return { name: '팀원 이름', role: r, tint: tints[i], intro: '한 줄 자기소개가 들어갑니다. 맡고 있는 일과 관심 분야를 적습니다.',
+             awards: i === 4 ? [] : sampleAwards.slice(0, 1 + i % 3), photos: 2 + i % 3 };
+  });
+  var grid = document.getElementById('teamGrid'), dlg = document.getElementById('profile'), cur = 0;
+  grid.innerHTML = team.map(function (m, i) {
+    return '<button class="member" type="button" data-i="' + i + '" aria-haspopup="dialog"><span class="face" style="display:block;background-color:var(' + m.tint + ')"><span class="plus" aria-hidden="true">+</span></span>' +
+           '<span class="m-name">' + m.name + '</span><span class="m-role">' + m.role + '</span></button>';
+  }).join('');
+  function fill(i) {
+    cur = (i + team.length) % team.length;
+    var m = team[cur];
+    document.getElementById('pfFace').style.backgroundColor = 'var(' + m.tint + ')';
+    document.getElementById('pfRole').textContent = m.role;
+    document.getElementById('pfName').textContent = m.name;
+    document.getElementById('pfIntro').textContent = m.intro;
+    document.getElementById('pfAwards').innerHTML = m.awards.length
+      ? m.awards.map(function (a) { return '<li><time>' + a[0] + '</time><span>' + a[1] + '</span></li>'; }).join('')
+      : '<li><span class="none" style="grid-column:1 / -1">아직 등록된 수상 경력이 없습니다.</span></li>';
+    var g = '';
+    for (var k = 0; k < m.photos; k++) g += '<div style="background:var(--p' + (k % 2 ? 6 : 4) + ')"></div>';
+    document.getElementById('pfGallery').innerHTML = g;
+    document.querySelector('.pf-body').scrollTop = 0;
+  }
+  grid.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.member'); if (!b) return;
+    fill(+b.dataset.i); dlg.showModal();
+  });
+  document.getElementById('pfClose').addEventListener('click', function () { dlg.close(); });
+  document.getElementById('pfPrev').addEventListener('click', function () { fill(cur - 1); });
+  document.getElementById('pfNext').addEventListener('click', function () { fill(cur + 1); });
+  dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener('keydown', function (ev) {
+    if (document.activeElement && document.activeElement.id === 'pfGallery') return;
+    if (ev.key === 'ArrowLeft') fill(cur - 1);
+    if (ev.key === 'ArrowRight') fill(cur + 1);
+  });
+
+  // hero: scattered photos settle into a flowing row as you scroll
+  var hero = document.querySelector('.hero'), pin = hero.querySelector('.pin'), holder = pin.querySelector('.photos');
+  var copy = pin.querySelector('.hero-copy'), rowCopy = pin.querySelector('.row-copy');
+  var mval = document.getElementById('mval'), mbar = document.getElementById('mbar'), mhint = document.getElementById('mhint');
+  var items = [['해커톤 수상','2026.11'],['데모데이 발표','2026.08'],['서비스 출시','2026.05'],['창업 경진대회','2025.12'],['정기 세션','매주'],
+               ['팀 워크숍','2025.09'],['컨퍼런스 발표','2025.07'],['학술제 전시','2025.05'],['앱 스토어 등록','2025.04']];
+  // x, y as a fraction of the viewport from its centre; rotation in degrees; scale
+  var scatter = [[-.38,-.24,-8,.78],[-.19,-.31,5,.58],[-.02,-.20,-3,.86],[.17,-.32,9,.64],[.36,-.22,-6,.80],
+                 [.24,.02,4,.70],[.41,.17,10,.60],[.22,.31,-10,.74],[.42,.42,6,.56]];
+  var cards = items.map(function (d, i) {
+    var f = document.createElement('figure');
+    f.className = 'photo';
+    f.style.setProperty('--c', 'var(--p' + (i % 6 + 1) + ')');
+    f.innerHTML = '<div class="ph"></div><figcaption><b>' + d[0] + '</b><span>' + d[1] + '</span></figcaption>';
+    holder.appendChild(f);
+    return f;
+  });
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var offset = 0, hover = false, hot = -1, grow = items.map(function () { return 0; }), t = 0, last = performance.now();
+  // The cursor is tracked by position, not by which element it is over, because the chosen photo moves away to the centre.
+  var mx = 0, my = 0, inside = false, touch = false;
+  function track(ev) { var r = pin.getBoundingClientRect(); mx = ev.clientX - r.left; my = ev.clientY - r.top; inside = true; touch = ev.pointerType === 'touch'; }
+  pin.addEventListener('pointermove', track);
+  pin.addEventListener('pointerdown', track);
+  pin.addEventListener('pointerleave', function (ev) { if (ev.pointerType !== 'touch') inside = false; });
+  window.addEventListener('scroll', function () { if (touch) inside = false; }, { passive: true });
+  function clamp(v) { return Math.max(0, Math.min(1, v)); }
+  function frame(now) {
+    var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    var vw = pin.clientWidth, vh = pin.clientHeight;
+    var p = clamp(-hero.getBoundingClientRect().top / (hero.offsetHeight - vh)), q = clamp(p / .6);
+    var e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+    var step = cards[0].offsetWidth + Math.max(14, vw * .014), span = step * cards.length;
+    var W = cards[0].offsetWidth, H = W * .72, rowY = vh * .03;
+    var big = Math.min(vw * .6, vh * .56 / .72, 760) / W;   // how much the chosen photo grows
+    hot = -1;
+    if (q >= .999 && inside) for (var j = 0; j < cards.length; j++) {
+      var cx = vw / 2 + ((((j * step + offset) % span) + span) % span - span / 2), cy = vh / 2 + rowY;
+      if (Math.abs(mx - cx) <= W / 2 && Math.abs(my - cy) <= H / 2) { hot = j; break; }
+    }
+    hover = hot !== -1;
+    var dimAll = Math.max.apply(null, grow);
+    if (q >= .999 && !hover && !reduce) offset -= 38 * dt;
+    for (var i = 0; i < cards.length; i++) {
+      var s = scatter[i], drift = reduce ? 0 : 1 - e;
+      var fy = vh > vw * 1.1 ? (s[1] + .5) * .56 - .44 : s[1];   // on tall screens keep the photos above the headline
+      var sx = s[0] * vw + Math.sin(t * .5 + i * 1.7) * 7 * drift, sy = fy * vh + Math.cos(t * .4 + i * 2.3) * 7 * drift;
+      var rx = (((i * step + offset) % span) + span) % span - span / 2;
+      var x = sx + (rx - sx) * e, y = sy + (vh * .03 - sy) * e;
+      grow[i] += ((hot === i ? 1 : 0) - grow[i]) * (reduce ? 1 : Math.min(1, dt * 9));
+      var g = grow[i] * e;   // 0 in the row, 1 when shown large in the centre
+      x += (0 - x) * g; y += (vh * .05 - y) * g;
+      cards[i].style.transform = 'translate(-50%,-50%) translate(' + x + 'px,' + y + 'px) rotate(' + (s[2] * (1 - e)) + 'deg) scale(' + ((s[3] + (1 - s[3]) * e) * (1 + (big - 1) * g)) + ')';
+      cards[i].style.zIndex = g > .01 ? 5 : '';
+      cards[i].style.opacity = (1 - .65 * Math.max(0, dimAll - grow[i]) * e).toFixed(3);
+      cards[i].style.setProperty('--lift', g.toFixed(3));
+      cards[i].style.setProperty('--capscale', ((1 + .25 * g) / (1 + (big - 1) * g)).toFixed(4));
+      cards[i].style.setProperty('--cap', e > .85 ? (e - .85) / .15 : 0);
+    }
+    copy.style.opacity = 1 - clamp(q * 2.4);
+    copy.style.transform = 'translateY(' + (-q * 30) + 'px)';
+    rowCopy.style.opacity = clamp((q - .6) / .4);
+    mval.textContent = (1 - e).toFixed(2);
+    mbar.style.transform = 'scaleX(' + (1 - e) + ')';
+    mhint.textContent = q >= .999 ? '정렬됨' : '스크롤하면 정렬됩니다';
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
