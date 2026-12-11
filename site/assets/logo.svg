@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="320" viewBox="0 0 78 32" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">init.</title>
+  <defs>
+    <g id="letter-i">
+      <circle cx="9.87" cy="7.01" r="2.73"/>
+      <path d="M4.53 11.66h7.23v12.75h5.28v3.09H4.53v-3.09h3.70v-9.72h-3.70z"/>
+    </g>
+  </defs>
+  <g fill="#0E131E">
+    <use href="#letter-i"/>
+    <path d="M19.10 27.50V11.66h3.46v2.09
+             c1.02-1.46 3.01-2.33 5.09-2.33
+             c3.59 0 5.40 2.30 5.40 6.44v9.64h-3.49v-9.38
+             c0-2.42-1.13-3.84-3.20-3.84
+             c-2.14 0-3.77 1.67-3.77 4.05v9.17z"/>
+    <use href="#letter-i" x="32.29"/>
+    <path d="M53.85 6.68h3.50v4.98h6.20v3.03h-6.20v9.11
+             c0 .40.28.61.68.61h5.52v3.09h-5.74
+             c-2.66 0-3.96-1.31-3.96-3.85v-8.96h-4.83v-3.03h4.83z"/>
+  </g>
+  <circle cx="70.72" cy="25.07" r="2.72" fill="#215DDF"/>
+</svg>
