@@ -87,6 +87,7 @@
   .photo .ph { height:calc(var(--pw) * .72); border-radius:16px; background:var(--c); position:relative; overflow:hidden;
     box-shadow:0 1px 2px rgba(18,20,43,.08), 0 calc(18px + 14px * var(--lift,0)) calc(36px + 24px * var(--lift,0)) -20px rgba(18,20,43,calc(.3 + .25 * var(--lift,0))); }
   .photo .ph::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg, rgba(255,255,255,.22), transparent 55%); pointer-events:none; }
+  .ph-img { position:absolute; inset:0; z-index:2; background:center/cover no-repeat; opacity:var(--photo,0); }
   .ph-art { position:absolute; inset:0; padding:clamp(14px,1.6vw,22px); display:flex; flex-direction:column; justify-content:space-between; color:var(--ct,#ffffff); z-index:1; }
   .ph-art::before { content:''; position:absolute; inset:0; opacity:.22; pointer-events:none;
     background-image:radial-gradient(currentColor 1px, transparent 1px); background-size:18px 18px;
@@ -706,14 +707,19 @@
     ['가디언아이', '2026.01', 'AI 사회공헌 경진대회 동상', 'assets/work/guardian-eye.webp'],
     ['PillPoint', '2026.01', 'Jump-UP 프로그램 우수상', 'assets/work/pillpoint.webp'],
     ['WE-Meet', '2026.02', '학생프로젝트 성과공유Day 금상', 'assets/work/we-meet.webp'],
-    ['달빛상생 아이디어상', '2026', '달빛동맹 청년 이노베이터 챌린지', 'assets/work/dalbit.webp']
+    ['달빛상생 아이디어상', '2026', '달빛동맹 청년 이노베이터 챌린지', 'assets/work/dalbit.webp'],
+    ['캡스톤 디자인·AI 해커톤', '2026.10', '최우수상 · 특별상', 'assets/work/capstone.webp'],
+    ['호남권 SW 창업아이디어 경진대회', '2026.09', '대상', 'assets/work/honam-sw.webp'],
+    ['빅데이터 캠프', '2026.07', 'AI&No-Code 해커톤 우수상', 'assets/work/bigdata-camp.webp']
   ];
+  // 첫 화면(흩어진 상태)에는 앞의 heroCount장만 글자 카드로 보인다.
+  // 사진은 줄로 정렬된 "지금까지 해 온 것들"과 "사진 전체 보기"에서만 나타난다.
+  var heroCount = 9;
   // x, y as a fraction of the viewport from its centre; rotation in degrees; scale
   var scatter = [[-.38,-.24,-8,.78],[-.19,-.31,5,.58],[-.02,-.20,-3,.86],[.17,-.32,9,.64],[.36,-.22,-6,.80],
-                 [.24,.02,4,.70],[.41,.17,10,.60],[.22,.31,-10,.74],[.42,.42,6,.56],
-                 [.05,.40,7,.52],[.43,-.03,-5,.50],[-.30,-.41,6,.48]];
-  function cardArt(d) {
-    if (d[3]) return '';
+                 [.24,.02,4,.70],[.41,.17,10,.60],[.22,.31,-10,.74],[.42,.42,6,.56]];
+  function cardArt(d, always) {
+    if (d[3] && !always) return '';
     return '<div class="ph-art"><div class="ph-top"><span>' + esc(d[2]) + '</span><span class="ph-date">' + esc(d[1]) + '</span></div><div class="ph-title">' + esc(d[0]) + '</div></div>';
   }
   function bg(d) { return d[3] ? ' style="background:url(\'' + d[3] + '\') center/cover no-repeat"' : ''; }
@@ -723,7 +729,7 @@
     f.className = 'photo';
     f.style.setProperty('--c', 'var(--p' + slot + ')');
     f.style.setProperty('--ct', 'var(--ct' + slot + ')');
-    f.innerHTML = '<div class="ph"' + bg(d) + '>' + cardArt(d) + '</div><figcaption><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + ' · ' + esc(d[2]) + '</span></figcaption>';
+    f.innerHTML = '<div class="ph">' + cardArt(d, true) + (d[3] ? '<div class="ph-img" style="background-image:url(\'' + d[3] + '\')"></div>' : '') + '</div><figcaption><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + ' · ' + esc(d[2]) + '</span></figcaption>';
     holder.appendChild(f);
     return f;
   });
@@ -952,7 +958,8 @@
       }
     }
     for (var i = 0; i < cards.length; i++) {
-      var s = scatter[i], drift = reduce ? 0 : 1 - e;
+      var extra = i >= heroCount, s = extra ? [(i % 2 ? .72 : -.72), .03, 0, .8] : scatter[i], drift = reduce ? 0 : 1 - e;
+      var shown = clamp((e - .55) / .4);   // 사진이 나타나는 정도: 흩어져 있을 때 0, 줄이 되면 1
       var fy = vh > vw * 1.1 ? (s[1] + .5) * .56 - .44 : s[1];   // on tall screens keep the photos above the headline
       var sx = s[0] * vw + Math.sin(t * .5 + i * 1.7) * 7 * drift, sy = fy * vh + Math.cos(t * .4 + i * 2.3) * 7 * drift;
       var rx = (((i * step + offset) % span) + span) % span - span / 2;
@@ -962,7 +969,9 @@
       x += (0 - x) * g; y += (vh * .05 - y) * g;
       cards[i].style.transform = 'translate(-50%,-50%) translate(' + x + 'px,' + y + 'px) rotate(' + (s[2] * (1 - e)) + 'deg) scale(' + ((s[3] + (1 - s[3]) * e) * (1 + (big - 1) * g)) + ')';
       cards[i].style.zIndex = g > .01 ? 5 : '';
-      cards[i].style.opacity = (1 - .65 * Math.max(0, dimAll - grow[i]) * e).toFixed(3);
+      cards[i].style.opacity = ((1 - .65 * Math.max(0, dimAll - grow[i]) * e) * (extra ? shown : 1)).toFixed(3);
+      cards[i].style.visibility = extra && shown < .01 ? 'hidden' : '';
+      cards[i].style.setProperty('--photo', extra ? 1 : shown.toFixed(3));
       cards[i].style.setProperty('--lift', g.toFixed(3));
       cards[i].style.setProperty('--capscale', ((1 + .25 * g) / (1 + (big - 1) * g)).toFixed(4));
       cards[i].style.setProperty('--cap', e > .85 ? (e - .85) / .15 : 0);
