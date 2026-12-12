@@ -132,7 +132,7 @@
   .tr-who:hover { color:var(--accent); }
   .shelf-stack { display:grid; gap:clamp(28px,4.5vh,46px); }
   .shelf-row { position:relative; }
-  .shelf-items { display:flex; align-items:flex-end; justify-content:flex-start; gap:clamp(10px,1.8vw,28px); padding:26px clamp(14px,2.4vw,34px) 0; min-height:clamp(138px,14.5vw,182px); position:relative; z-index:2; }
+  .shelf-items { --gap:clamp(10px,1.8vw,28px); display:flex; align-items:flex-end; justify-content:center; gap:var(--gap); padding:26px clamp(14px,2.4vw,34px) 0; min-height:clamp(138px,14.5vw,182px); position:relative; z-index:2; }
   .shelf-plank { position:relative; height:18px; margin-top:-2px; z-index:1; border-radius:4px 4px 8px 8px; overflow:hidden;
     background:linear-gradient(180deg, var(--shelf-edge) 0%, var(--shelf-top) 22%, var(--shelf-front) 100%);
     box-shadow:0 16px 28px -12px var(--shelf-shadow), 0 3px 6px -2px var(--shelf-shadow); }
@@ -140,7 +140,7 @@
     background:radial-gradient(110px 22px at var(--spot-x,50%) 0%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 72%); }
   .shelf-row::before { content:''; position:absolute; left:10px; right:10px; bottom:16px; height:10px; border-radius:4px 4px 0 0; z-index:1;
     background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--shelf-top) 78%, transparent)); pointer-events:none; }
-  .trophy { position:relative; flex:1 1 0; max-width:136px; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  .trophy { position:relative; flex:0 1 calc((100% - var(--gap) * (var(--cols,7) - 1)) / var(--cols,7)); min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
     background:none; border:0; padding:0; margin:0; cursor:pointer; outline-offset:6px; transition:opacity .25s, filter .25s; }
   .trophy.dropping { animation:trophyDrop .4s cubic-bezier(.22,1.24,.36,1) var(--delay,0ms) both; }
   @keyframes trophyDrop { from { opacity:0; transform:translateY(-18px) scale(.88); } to { opacity:1; transform:translateY(0) scale(1); } }
@@ -148,7 +148,7 @@
     transition:transform .28s cubic-bezier(.2,.8,.2,1); transform-origin:50% 92%; will-change:transform; }
   .trophy img { display:block; height:100%; width:auto; max-width:100%; object-fit:contain; object-position:bottom center; pointer-events:none;
     filter:drop-shadow(0 8px 10px color-mix(in srgb, var(--shelf-shadow) 70%, transparent)); transition:filter .28s; }
-  .trophy::after { content:''; position:absolute; bottom:-4px; left:50%; width:64%; height:8px; transform:translateX(-50%) scaleX(1); border-radius:50%;
+  .trophy::after { content:''; position:absolute; bottom:-4px; left:50%; width:min(64%,88px); height:8px; transform:translateX(-50%) scaleX(1); border-radius:50%;
     background:radial-gradient(closest-side, var(--shelf-shadow), transparent 72%); pointer-events:none; transition:transform .28s, opacity .28s; }
   .trophy:hover .trophy-wrap, .trophy:focus-visible .trophy-wrap, .trophy.active .trophy-wrap {
     transform:translateY(-11px) scale(1.09) perspective(500px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)); }
@@ -159,7 +159,7 @@
   .trophy.dropping::after { animation:plinthPulse .52s ease-out var(--delay,0ms) both; }
   @keyframes plinthPulse { 0% { opacity:0; transform:translateX(-50%) scaleX(.4); } 55% { opacity:1; transform:translateX(-50%) scaleX(1.22); } 100% { opacity:1; transform:translateX(-50%) scaleX(1); } }
   @media (max-width:700px) {
-    .shelf-items { gap:12px; padding:18px 12px 0; min-height:116px; }
+    .shelf-items { --gap:12px; padding:18px 12px 0; min-height:116px; }
     .trophy-wrap { height:calc(clamp(82px,22vw,106px) * var(--tscale,1)); }
     .trophy-readout { padding:12px 0 14px; }
   }
@@ -1163,6 +1163,7 @@
       rowEl.className = 'shelf-row';
       var itemsEl = document.createElement('div');
       itemsEl.className = 'shelf-items';
+      itemsEl.style.setProperty('--cols', cols);   // 한 줄 칸 수: 줄을 가로로 고르게 채우고, 덜 찬 줄은 가운데로 모은다
       chunk.forEach(function (item, cIdx) {
         var idx = r + cIdx;
         var whoNames = item.members.map(function (mIdx) { return team[mIdx].name; }).join(', ');
