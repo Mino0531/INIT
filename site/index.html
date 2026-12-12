@@ -76,9 +76,11 @@
   .trophy-num { color:var(--accent); font-variant-numeric:tabular-nums; margin-left:.18em; }
   .trophy-sub { color:var(--muted); font-size:16px; margin-top:6px; }
   .trophy-tools { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .tf-btn { border:0; background:transparent; color:var(--muted); font:inherit; font-size:14px; font-weight:500; padding:7px 13px; border-radius:999px; cursor:pointer; transition:background-color .2s, color .2s; }
+  .tf-btn { border:0; background:transparent; color:var(--muted); font:inherit; font-size:14px; font-weight:500; padding:7px 13px; border-radius:999px; cursor:pointer; display:inline-flex; align-items:baseline; gap:5px; transition:background-color .2s, color .2s; }
   .tf-btn:hover { color:var(--ink); background:color-mix(in srgb, var(--ink) 6%, transparent); }
   .tf-btn[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .tf-cnt { font-size:12px; opacity:.68; font-variant-numeric:tabular-nums; }
+  .tf-btn[aria-pressed="true"] .tf-cnt { opacity:.82; }
   .tf-replay { border:0; background:none; color:var(--muted); font:inherit; font-size:14px; padding:7px 6px; margin-left:6px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
   .tf-replay:hover { color:var(--ink); }
   .trophy-readout { display:flex; align-items:baseline; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; min-height:52px; padding:14px 0 18px; border-top:1px solid var(--line); margin-bottom:clamp(16px,3vh,28px); }
@@ -90,11 +92,13 @@
   .tr-who:hover { color:var(--accent); }
   .shelf-stack { display:grid; gap:clamp(28px,4.5vh,46px); }
   .shelf-row { position:relative; }
-  .shelf-items { display:flex; align-items:flex-end; justify-content:flex-start; gap:clamp(10px,1.8vw,28px); padding:26px clamp(14px,2.4vw,34px) 0; min-height:clamp(132px,14vw,176px); position:relative; z-index:2; }
-  .shelf-plank { position:relative; height:18px; margin-top:-2px; z-index:1; border-radius:4px 4px 8px 8px;
+  .shelf-items { display:flex; align-items:flex-end; justify-content:flex-start; gap:clamp(10px,1.8vw,28px); padding:26px clamp(14px,2.4vw,34px) 0; min-height:clamp(138px,14.5vw,182px); position:relative; z-index:2; }
+  .shelf-plank { position:relative; height:18px; margin-top:-2px; z-index:1; border-radius:4px 4px 8px 8px; overflow:hidden;
     background:linear-gradient(180deg, var(--shelf-edge) 0%, var(--shelf-top) 22%, var(--shelf-front) 100%);
     box-shadow:0 16px 28px -12px var(--shelf-shadow), 0 3px 6px -2px var(--shelf-shadow); }
-  .shelf-plank::before { content:''; position:absolute; left:10px; right:10px; top:-10px; height:10px; border-radius:4px 4px 0 0;
+  .shelf-plank::after { content:''; position:absolute; inset:0; opacity:var(--spot-on,0); pointer-events:none; transition:opacity .25s;
+    background:radial-gradient(110px 22px at var(--spot-x,50%) 0%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 72%); }
+  .shelf-row::before { content:''; position:absolute; left:10px; right:10px; bottom:16px; height:10px; border-radius:4px 4px 0 0; z-index:1;
     background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--shelf-top) 78%, transparent)); pointer-events:none; }
   .trophy { position:relative; flex:1 1 0; max-width:136px; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
     background:none; border:0; padding:0; margin:0; cursor:pointer; outline-offset:6px;
@@ -713,13 +717,32 @@
   }
   requestAnimationFrame(frame);
 
-  // interactive team trophy shelf derived automatically from team awards
+  // interactive team trophy shelf derived automatically from team awards (14 distinct trophy sculptures)
   var TROPHY_TIERS = {
-    grand: { label: '대상 · 최고상', img: 'assets/trophies/grand.webp', scale: 1.14 },
-    gold: { label: '최우수상', img: 'assets/trophies/gold.webp', scale: 1.04 },
-    cobalt: { label: '우수상 · 은상', img: 'assets/trophies/cobalt.webp', scale: .98 },
-    bronze: { label: '동상', img: 'assets/trophies/bronze.webp', scale: .94 },
-    special: { label: '특별 · 장려 · 표창', img: 'assets/trophies/special.webp', scale: .90 }
+    grand: { label: '대상 · 최고상', variants: [
+      { img: 'assets/trophies/grand-chalice.webp', scale: 1.15 },
+      { img: 'assets/trophies/grand-star.webp', scale: 1.18 },
+      { img: 'assets/trophies/grand.webp', scale: 1.14 }
+    ] },
+    gold: { label: '최우수상', variants: [
+      { img: 'assets/trophies/gold.webp', scale: 1.04 },
+      { img: 'assets/trophies/gold-wing.webp', scale: 1.10 },
+      { img: 'assets/trophies/gold-orb.webp', scale: .96 }
+    ] },
+    cobalt: { label: '우수상 · 은상', variants: [
+      { img: 'assets/trophies/cobalt-monolith.webp', scale: 1.06 },
+      { img: 'assets/trophies/cobalt-disc.webp', scale: .92 },
+      { img: 'assets/trophies/cobalt.webp', scale: .98 }
+    ] },
+    bronze: { label: '동상', variants: [
+      { img: 'assets/trophies/bronze-arch.webp', scale: .96 },
+      { img: 'assets/trophies/bronze.webp', scale: .94 }
+    ] },
+    special: { label: '특별 · 장려 · 표창', variants: [
+      { img: 'assets/trophies/special-cube.webp', scale: .94 },
+      { img: 'assets/trophies/special-plaque.webp', scale: .90 },
+      { img: 'assets/trophies/special.webp', scale: .90 }
+    ] }
   };
   var AWARD_RE = /(대상|TOP PRIZE|최우수상|우수상|금상|은상|동상|특별상|장려상|입선|표창)/i;
   function classifyAward(text) {
@@ -754,6 +777,22 @@
     });
   });
   allTrophies.sort(function (a, b) { return b.sortKey.localeCompare(a.sortKey); });
+  var tierCursor = Object.create(null), tierCounts = Object.create(null);
+  var prevImg = '';
+  allTrophies.forEach(function (entry) {
+    tierCounts[entry.tier] = (tierCounts[entry.tier] || 0) + 1;
+    var pool = TROPHY_TIERS[entry.tier].variants;
+    var c = tierCursor[entry.tier] || 0;
+    var pick = pool[c % pool.length];
+    if (pick.img === prevImg && pool.length > 1) {
+      c += 1;
+      pick = pool[c % pool.length];
+    }
+    tierCursor[entry.tier] = c + 1;
+    entry.img = pick.img;
+    entry.scale = pick.scale;
+    prevImg = pick.img;
+  });
 
   var shelfStack = document.getElementById('shelfStack');
   var trophyNum = document.getElementById('trophyNum');
@@ -762,6 +801,14 @@
   var trDate = document.getElementById('trDate');
   var trWho = document.getElementById('trWho');
   var filterBar = document.getElementById('trophyFilters');
+  Array.prototype.forEach.call(filterBar.querySelectorAll('.tf-btn'), function (b) {
+    var tier = b.dataset.tier;
+    var cnt = tier === 'all' ? allTrophies.length : (tierCounts[tier] || 0);
+    var badge = document.createElement('span');
+    badge.className = 'tf-cnt';
+    badge.textContent = cnt;
+    b.appendChild(badge);
+  });
   var activeTier = 'all', pinnedIdx = 0, shelfVisible = false, spawnTimers = [], countRaf = 0;
 
   function shelfCols() {
@@ -782,6 +829,20 @@
     trWho.innerHTML = item.members.map(function (mIdx) {
       return '<button class="tr-who" type="button" data-member="' + mIdx + '">' + esc(team[mIdx].name) + '</button>';
     }).join(' · ');
+  }
+  function updateSpotlight(btn) {
+    Array.prototype.forEach.call(shelfStack.querySelectorAll('.shelf-plank'), function (pl) {
+      pl.style.setProperty('--spot-on', '0');
+    });
+    if (!btn) return;
+    var row = btn.closest('.shelf-row');
+    if (!row) return;
+    var plank = row.querySelector('.shelf-plank');
+    if (!plank) return;
+    var br = btn.getBoundingClientRect(), pr = plank.getBoundingClientRect();
+    if (!pr.width) return;
+    plank.style.setProperty('--spot-x', Math.round(br.left + br.width / 2 - pr.left) + 'px');
+    plank.style.setProperty('--spot-on', '1');
   }
   trWho.addEventListener('click', function (ev) {
     var btn = ev.target.closest('.tr-who');
@@ -826,15 +887,14 @@
       itemsEl.className = 'shelf-items';
       chunk.forEach(function (item, cIdx) {
         var idx = r + cIdx;
-        var spec = TROPHY_TIERS[item.tier];
         var whoNames = item.members.map(function (mIdx) { return team[mIdx].name; }).join(', ');
         var btn = document.createElement('button');
         btn.className = 'trophy' + (idx === 0 ? ' active' : '');
         btn.type = 'button';
         btn.dataset.idx = idx;
-        btn.style.setProperty('--tscale', spec.scale);
+        btn.style.setProperty('--tscale', item.scale);
         btn.setAttribute('aria-label', item.date + ' ' + item.title + ' (' + whoNames + ')');
-        btn.innerHTML = '<span class="trophy-wrap"><img src="' + spec.img + '" alt="" decoding="async"></span>';
+        btn.innerHTML = '<span class="trophy-wrap"><img src="' + item.img + '" alt="" decoding="async"></span>';
         itemsEl.appendChild(btn);
         buttons.push(btn);
       });
@@ -845,6 +905,7 @@
       rowEl.appendChild(plankEl);
       shelfStack.appendChild(rowEl);
     }
+    if (buttons[0]) requestAnimationFrame(function () { updateSpotlight(buttons[0]); });
 
     if (!animate || reduce) {
       buttons.forEach(function (btn) { btn.classList.add('placed'); });
@@ -868,9 +929,26 @@
     var prev = shelfStack.querySelector('.trophy.active');
     if (prev) prev.classList.remove('active');
     var next = shelfStack.querySelector('.trophy[data-idx="' + idx + '"]');
-    if (next) next.classList.add('active');
+    if (next) {
+      next.classList.add('active');
+      updateSpotlight(next);
+    }
     showReadout(list[idx]);
   }
+  shelfStack.addEventListener('keydown', function (ev) {
+    var btn = ev.target.closest('.trophy');
+    if (!btn) return;
+    var cur = +btn.dataset.idx, list = filteredTrophies(), cols = shelfCols(), nextIdx = -1;
+    if (ev.key === 'ArrowRight') nextIdx = Math.min(list.length - 1, cur + 1);
+    else if (ev.key === 'ArrowLeft') nextIdx = Math.max(0, cur - 1);
+    else if (ev.key === 'ArrowDown') nextIdx = Math.min(list.length - 1, cur + cols);
+    else if (ev.key === 'ArrowUp') nextIdx = Math.max(0, cur - cols);
+    if (nextIdx !== -1 && nextIdx !== cur) {
+      ev.preventDefault();
+      var target = shelfStack.querySelector('.trophy[data-idx="' + nextIdx + '"]');
+      if (target) { target.focus(); setActiveTrophy(nextIdx, true); }
+    }
+  });
   shelfStack.addEventListener('pointerover', function (ev) {
     var btn = ev.target.closest('.trophy');
     if (!btn) return;
