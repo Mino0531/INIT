@@ -42,8 +42,10 @@
   @media (max-width:640px) { .nav ul { display:none; } }
 
   /* hero */
-  .hero { height:280vh; position:relative; }
-  .pin { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; --pw:clamp(170px,22vw,320px); }
+  .hero { height:155vh; position:relative; }
+  .pin { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; touch-action:pan-y; --pw:clamp(170px,22vw,320px); }
+  .pin.row-ready { cursor:grab; }
+  .pin.dragging { cursor:grabbing; user-select:none; }
   .hero-copy { position:absolute; left:var(--edge); bottom:15vh; z-index:3; }
   .hero h1 { font-size:clamp(36px,5vw,72px); font-weight:700; letter-spacing:-.02em; line-height:1.25; }
   .hero-copy p { margin-top:1em; font-size:clamp(17px,1.4vw,20px); line-height:1.6; color:var(--muted); max-width:32ch; }
@@ -60,6 +62,67 @@
   .photo figcaption { position:absolute; top:100%; left:0; transform:scale(var(--capscale,1)); transform-origin:left top; padding-top:12px; font-size:15px; line-height:1.45; opacity:var(--cap,0); white-space:nowrap; }
   .photo figcaption b { display:block; font-weight:600; }
   .photo figcaption span { color:var(--muted); font-size:14px; }
+
+  /* trophy shelf */
+  :root {
+    --shelf-top:#eaedf5; --shelf-front:#d7dce9; --shelf-edge:#ffffff; --shelf-shadow:rgba(18,20,43,.16);
+  }
+  [data-theme="dark"] {
+    --shelf-top:#1e2340; --shelf-front:#13172d; --shelf-edge:rgba(160,176,255,.16); --shelf-shadow:rgba(3,5,15,.58);
+  }
+  .trophy-sec { padding-top:clamp(56px,9vh,110px); }
+  .trophy-head { display:flex; justify-content:space-between; align-items:flex-end; gap:20px 32px; flex-wrap:wrap; margin-bottom:24px; }
+  .trophy-head h2 { font-size:clamp(28px,3vw,42px); font-weight:700; letter-spacing:-.02em; line-height:1.35; }
+  .trophy-num { color:var(--accent); font-variant-numeric:tabular-nums; margin-left:.18em; }
+  .trophy-sub { color:var(--muted); font-size:16px; margin-top:6px; }
+  .trophy-tools { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .tf-btn { border:0; background:transparent; color:var(--muted); font:inherit; font-size:14px; font-weight:500; padding:7px 13px; border-radius:999px; cursor:pointer; transition:background-color .2s, color .2s; }
+  .tf-btn:hover { color:var(--ink); background:color-mix(in srgb, var(--ink) 6%, transparent); }
+  .tf-btn[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+  .tf-replay { border:0; background:none; color:var(--muted); font:inherit; font-size:14px; padding:7px 6px; margin-left:6px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+  .tf-replay:hover { color:var(--ink); }
+  .trophy-readout { display:flex; align-items:baseline; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; min-height:52px; padding:14px 0 18px; border-top:1px solid var(--line); margin-bottom:clamp(16px,3vh,28px); }
+  .tr-main { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; min-width:0; }
+  .tr-tier { font-size:13px; font-weight:700; color:var(--accent); background:color-mix(in srgb, var(--accent) 11%, transparent); padding:3px 10px; border-radius:999px; white-space:nowrap; }
+  .tr-title { font-size:clamp(16px,1.35vw,19px); font-weight:600; color:var(--ink); }
+  .tr-meta { display:flex; align-items:baseline; gap:12px; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .tr-who { background:none; border:0; padding:4px 2px; min-height:28px; display:inline-flex; align-items:center; font:inherit; color:var(--ink); font-weight:600; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+  .tr-who:hover { color:var(--accent); }
+  .shelf-stack { display:grid; gap:clamp(28px,4.5vh,46px); }
+  .shelf-row { position:relative; }
+  .shelf-items { display:flex; align-items:flex-end; justify-content:flex-start; gap:clamp(10px,1.8vw,28px); padding:26px clamp(14px,2.4vw,34px) 0; min-height:clamp(132px,14vw,176px); position:relative; z-index:2; }
+  .shelf-plank { position:relative; height:18px; margin-top:-2px; z-index:1; border-radius:4px 4px 8px 8px;
+    background:linear-gradient(180deg, var(--shelf-edge) 0%, var(--shelf-top) 22%, var(--shelf-front) 100%);
+    box-shadow:0 16px 28px -12px var(--shelf-shadow), 0 3px 6px -2px var(--shelf-shadow); }
+  .shelf-plank::before { content:''; position:absolute; left:10px; right:10px; top:-10px; height:10px; border-radius:4px 4px 0 0;
+    background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--shelf-top) 78%, transparent)); pointer-events:none; }
+  .trophy { position:relative; flex:1 1 0; max-width:136px; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+    background:none; border:0; padding:0; margin:0; cursor:pointer; outline-offset:6px;
+    opacity:0; transform:translateY(-22px) scale(.84); transition:opacity .42s cubic-bezier(.2,.8,.2,1), transform .48s cubic-bezier(.22,1.24,.36,1), filter .25s; }
+  .trophy.placed { opacity:1; transform:translateY(0) scale(1); }
+  .trophy-wrap { position:relative; display:flex; align-items:flex-end; justify-content:center; height:calc(clamp(96px,10.5vw,136px) * var(--tscale,1));
+    transition:transform .28s cubic-bezier(.2,.8,.2,1); transform-origin:50% 92%; will-change:transform; }
+  .trophy img { display:block; height:100%; width:auto; max-width:100%; object-fit:contain; object-position:bottom center; pointer-events:none;
+    filter:drop-shadow(0 8px 10px color-mix(in srgb, var(--shelf-shadow) 70%, transparent)); transition:filter .28s; }
+  .trophy::after { content:''; position:absolute; bottom:-4px; left:50%; width:64%; height:8px; transform:translateX(-50%) scaleX(1); border-radius:50%;
+    background:radial-gradient(closest-side, var(--shelf-shadow), transparent 72%); pointer-events:none; transition:transform .28s, opacity .28s; }
+  .trophy:hover .trophy-wrap, .trophy:focus-visible .trophy-wrap, .trophy.active .trophy-wrap {
+    transform:translateY(-11px) scale(1.09) perspective(500px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)); }
+  .trophy:hover img, .trophy:focus-visible img, .trophy.active img {
+    filter:drop-shadow(0 18px 18px color-mix(in srgb, var(--shelf-shadow) 85%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 28%, transparent)); }
+  .trophy:hover::after, .trophy:focus-visible::after, .trophy.active::after { transform:translateX(-50%) scaleX(.76); opacity:.55; }
+  .shelf-stack.has-focus .trophy.placed:not(:hover):not(:focus-visible):not(.active) { opacity:.52; }
+  .trophy.placed.just-landed::after { animation:plinthPulse .55s ease-out; }
+  @keyframes plinthPulse { 0% { opacity:0; transform:translateX(-50%) scaleX(.4); } 55% { opacity:1; transform:translateX(-50%) scaleX(1.22); } 100% { opacity:1; transform:translateX(-50%) scaleX(1); } }
+  @media (max-width:700px) {
+    .shelf-items { gap:12px; padding:18px 12px 0; min-height:116px; }
+    .trophy-wrap { height:calc(clamp(82px,22vw,106px) * var(--tscale,1)); }
+    .trophy-readout { padding:12px 0 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trophy { opacity:1; transform:none; transition:none; }
+    .trophy-wrap, .trophy::after { transition:none; }
+  }
 
   /* shared section */
   .sec { padding:clamp(80px,14vh,160px) var(--edge) 0; }
@@ -212,6 +275,7 @@
 <header class="nav">
   <a class="mark" href="#top" aria-label="INIT 처음으로"><svg viewBox="0 0 69 23.7" aria-hidden="true"><use href="#logo"/></svg></a>
   <ul>
+    <li><a href="#trophies">수상</a></li>
     <li><a href="#work">작업물</a></li>
     <li><a href="#team">팀</a></li>
     <li><a href="#history">연혁</a></li>
@@ -229,10 +293,33 @@
       </div>
       <div class="row-copy">
         <div class="row-head"><h2>지금까지 해 온 것들</h2><button class="more" id="galOpen" type="button" aria-haspopup="dialog">사진 전체 보기</button></div>
-        <p>수상, 발표, 출시의 순간을 모았습니다. 사진에 커서를 올리면 가운데에 크게 보입니다.</p>
+        <p>수상, 발표, 출시의 순간을 모았습니다. 사진에 커서를 올리거나 좌우로 드래그해 볼 수 있습니다.</p>
       </div>
       <div class="photos"></div>
     </div>
+  </section>
+
+  <section class="sec trophy-sec" id="trophies" aria-labelledby="trophyHeading">
+    <div class="trophy-head">
+      <div>
+        <h2 id="trophyHeading">팀 수상 진열대 <span class="trophy-num" id="trophyNum">0</span></h2>
+        <p class="trophy-sub">팀원들의 수상 하나마다 트로피가 선반에 차례로 놓입니다. 트로피에 커서를 올리거나 누르면 상세 내역이 보입니다.</p>
+      </div>
+      <div class="trophy-tools" id="trophyFilters" role="group" aria-label="수상 등급 필터">
+        <button class="tf-btn" type="button" data-tier="all" aria-pressed="true">전체</button>
+        <button class="tf-btn" type="button" data-tier="grand" aria-pressed="false">대상</button>
+        <button class="tf-btn" type="button" data-tier="gold" aria-pressed="false">최우수</button>
+        <button class="tf-btn" type="button" data-tier="cobalt" aria-pressed="false">우수·은상</button>
+        <button class="tf-btn" type="button" data-tier="bronze" aria-pressed="false">동상</button>
+        <button class="tf-btn" type="button" data-tier="special" aria-pressed="false">기타 수상</button>
+        <button class="tf-replay" type="button" id="trophyReplay">다시 진열</button>
+      </div>
+    </div>
+    <div class="trophy-readout" id="trophyReadout" aria-live="polite">
+      <div class="tr-main"><span class="tr-tier" id="trTier"></span><span class="tr-title" id="trTitle"></span></div>
+      <div class="tr-meta"><time id="trDate"></time><span id="trWho"></span></div>
+    </div>
+    <div class="shelf-stack" id="shelfStack"></div>
   </section>
 
   <section class="sec about">
@@ -337,7 +424,25 @@
   //   pos 사진이 잘릴 때 보여 줄 위치(가로 세로, 예: '50% 30%'는 위쪽을 더 보여 줌)
   //   github, instagram 주소를 적으면 프로필에 링크가 생깁니다(없으면 생략).
   var team = [
-    { name: '김경환', role: '대표', email: 'rudghks7389@naver.com', photo: 'assets/team/kim-gyeonghwan.webp', pos: '50% 30%', intro: '', career: [], photos: 0 },
+    { name: '김경환', role: '대표', email: 'rudghks7389@naver.com', photo: 'assets/team/kim-gyeonghwan.webp', pos: '55% 58%',
+      intro: 'AI·웹·하드웨어를 연결해 실제로 작동하는 제품을 만듭니다.',
+      github: 'https://github.com/Kimuhwan', instagram: 'https://instagram.com/ouadwhn',
+      photos: 0,
+      career: [
+        ['2026.12', '2026학년도 전남·광주 대학생 AI 활용 영상 콘텐츠 경진대회 우수상, 먼저 가는 길'],
+        ['2026.11', '2026년 후반기 군학연계 프로그램 프로젝트 성과발표회 동상, 장병 맞춤형 체력훈련 시스템'],
+        ['2026.10', '2026년 전소중 부트캠프 AI기반 지역사회 문제해결톤 동상, 김장철'],
+        ['2026.10', '2026 캡스톤 디자인 및 AI해커톤 최우수상, 꼬물꼬물 작은 질문에서 시작하는 아이의 성장 (한국컴퓨터교육학회장상)'],
+        ['2026.09', '2026년 SW창업경진대회 최우수상, PERSONA LAB'],
+        ['2026.09', '2026 기술 창업 메이커톤 캠프 대상, 에듀팜 (팀장, 한국연구재단 이사장상)'],
+        ['2026.08', '2026 한-베 INNO. STAR 대학생 창업 해커톤 TOP PRIZE, SuppMatch'],
+        ['2026.08', 'AI융합 문제발굴 산학연계 해커톤 동상, 마니오'],
+        ['2026.08', '2026년 신규 자활사업 아이템 공모전 대상, 마을 생활 관리소 (전남광역자활센터장상)'],
+        ['2026.04', '2026 학생 창업유망팀 U300 전국대회 진출 지원 프로그램 최우수상, K-Persona Panel (팀장)'],
+        ['2026.01', '2025 동계 AI기반 창업 창의력 Jump-UP 프로그램 우수상, 날씨알려조'],
+        ['2026.01', '2025 인공지능 컨소시엄 Advance Inclusion Benefit 사회공헌 아이디어 경진대회 동상, 가디언아이'],
+        ['2025.11', '2025 클라우드 기반 생성형 AI 서비스 개발 경진대회 최우수상, 상부삼조']
+      ] },
     { name: '이도훈', role: '팀원', email: 'ehgnsdldpdyd@gmail.com', photo: 'assets/team/lee-dohun.webp', pos: '50% 20%', intro: '', career: [], photos: 0 },
     { name: '박시훈', role: '팀원', email: 'pchkoom0723@naver.com', photo: 'assets/team/park-sihun.webp', pos: '50% 60%', intro: '', career: [], photos: 0 },
     { name: '박진한', role: '팀원', email: 'wlsgks630@naver.com', photo: 'assets/team/park-jinhan.webp', pos: '50% 25%', intro: '', photos: 0,
@@ -492,30 +597,97 @@
   galOpen.addEventListener('blur', function () { if (!gal.open) loud(galOpen); });
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var offset = 0, hover = false, hot = -1, grow = items.map(function () { return 0; }), t = 0, last = performance.now();
+  var snapLock = 0;
+  function currentHeroQ() {
+    var vh = pin.clientHeight || window.innerHeight;
+    var p = clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - vh));
+    return clamp(p / .38);
+  }
+  function heroSettleY() {
+    var vh = pin.clientHeight || window.innerHeight;
+    return Math.round(hero.offsetTop + Math.max(0, hero.offsetHeight - vh) * .46);
+  }
+  function triggerHeroSnap() {
+    var now = performance.now();
+    if (now < snapLock) return;
+    var target = heroSettleY();
+    if (currentHeroQ() < .95 && window.scrollY < target - 8 && target > 20) {
+      snapLock = now + 480;
+      inside = false;
+      window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+  window.addEventListener('wheel', function (ev) {
+    if (ev.deltaY > 6 && currentHeroQ() < .95 && !dlg.open && !gal.open) triggerHeroSnap();
+  }, { passive: true });
+  var touchY = 0;
+  pin.addEventListener('touchstart', function (ev) {
+    if (ev.touches.length === 1) touchY = ev.touches[0].clientY;
+  }, { passive: true });
+  pin.addEventListener('touchmove', function (ev) {
+    if (ev.touches.length === 1 && touchY - ev.touches[0].clientY > 18 && currentHeroQ() < .95) triggerHeroSnap();
+  }, { passive: true });
+
   // The cursor is tracked by position, not by which element it is over, because the chosen photo moves away to the centre.
   var mx = 0, my = 0, inside = false, touch = false;
+  var drag = null, dragVel = 0;
   function track(ev) { var r = pin.getBoundingClientRect(); mx = ev.clientX - r.left; my = ev.clientY - r.top; inside = true; touch = ev.pointerType === 'touch'; }
-  pin.addEventListener('pointermove', track);
-  pin.addEventListener('pointerdown', track);
-  pin.addEventListener('pointerleave', function (ev) { if (ev.pointerType !== 'touch') inside = false; });
+  pin.addEventListener('pointerdown', function (ev) {
+    if (ev.target.closest('button, a')) return;
+    track(ev);
+    drag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, lastX: ev.clientX, moved: false };
+    dragVel = 0;
+  });
+  pin.addEventListener('pointermove', function (ev) {
+    track(ev);
+    if (!drag || drag.id !== ev.pointerId) return;
+    var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    var qNow = currentHeroQ();
+    if (qNow < .999 && (Math.abs(dx) > 18 || Math.abs(dy) > 18)) {
+      triggerHeroSnap();
+      drag = null;
+      return;
+    }
+    if (qNow >= .999 && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+      var stepX = ev.clientX - drag.lastX;
+      drag.lastX = ev.clientX;
+      drag.moved = true;
+      offset += stepX;
+      dragVel = stepX * 14;
+      pin.classList.add('dragging');
+      inside = false;
+    }
+  });
+  function endDrag() { drag = null; pin.classList.remove('dragging'); }
+  pin.addEventListener('pointerup', endDrag);
+  pin.addEventListener('pointercancel', endDrag);
+  pin.addEventListener('pointerleave', function (ev) { if (ev.pointerType !== 'touch') inside = false; endDrag(); });
   window.addEventListener('scroll', function () { if (touch) inside = false; }, { passive: true });
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
   function frame(now) {
     var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
     var vw = pin.clientWidth, vh = pin.clientHeight;
-    var p = clamp(-hero.getBoundingClientRect().top / (hero.offsetHeight - vh)), q = clamp(p / .6);
+    var p = clamp(-hero.getBoundingClientRect().top / Math.max(1, hero.offsetHeight - vh)), q = clamp(p / .38);
+    pin.classList.toggle('row-ready', q >= .999);
     var e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
     var step = cards[0].offsetWidth + Math.max(14, vw * .014), span = step * cards.length;
     var W = cards[0].offsetWidth, H = W * .72, rowY = vh * .03;
     var big = Math.min(vw * .6, vh * .56 / .72, 760) / W;   // how much the chosen photo grows
     hot = -1;
-    if (q >= .999 && inside) for (var j = 0; j < cards.length; j++) {
+    if (q >= .999 && inside && !(drag && drag.moved)) for (var j = 0; j < cards.length; j++) {
       var cx = vw / 2 + ((((j * step + offset) % span) + span) % span - span / 2), cy = vh / 2 + rowY;
       if (Math.abs(mx - cx) <= W / 2 && Math.abs(my - cy) <= H / 2) { hot = j; break; }
     }
     hover = hot !== -1;
     var dimAll = Math.max.apply(null, grow);
-    if (q >= .999 && !hover && !reduce) offset -= 38 * dt;
+    if (q >= .999 && !drag) {
+      if (Math.abs(dragVel) > 1) {
+        offset += dragVel * dt;
+        dragVel *= Math.pow(.04, dt);
+      } else if (!hover && !reduce) {
+        offset -= 38 * dt;
+      }
+    }
     for (var i = 0; i < cards.length; i++) {
       var s = scatter[i], drift = reduce ? 0 : 1 - e;
       var fy = vh > vw * 1.1 ? (s[1] + .5) * .56 - .44 : s[1];   // on tall screens keep the photos above the headline
@@ -534,12 +706,240 @@
     }
     copy.style.opacity = 1 - clamp(q * 2.4);
     copy.style.transform = 'translateY(' + (-q * 30) + 'px)';
-    var ro = clamp((q - .6) / .4);
+    var ro = clamp((q - .55) / .45);
     rowCopy.style.opacity = ro;
     rowCopy.style.visibility = ro > .05 ? 'visible' : 'hidden';   // 안 보일 때는 '사진 전체 보기'가 눌리지 않게 한다
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  // interactive team trophy shelf derived automatically from team awards
+  var TROPHY_TIERS = {
+    grand: { label: '대상 · 최고상', img: 'assets/trophies/grand.webp', scale: 1.14 },
+    gold: { label: '최우수상', img: 'assets/trophies/gold.webp', scale: 1.04 },
+    cobalt: { label: '우수상 · 은상', img: 'assets/trophies/cobalt.webp', scale: .98 },
+    bronze: { label: '동상', img: 'assets/trophies/bronze.webp', scale: .94 },
+    special: { label: '특별 · 장려 · 표창', img: 'assets/trophies/special.webp', scale: .90 }
+  };
+  var AWARD_RE = /(대상|TOP PRIZE|최우수상|우수상|금상|은상|동상|특별상|장려상|입선|표창)/i;
+  function classifyAward(text) {
+    if (/대상|TOP PRIZE/i.test(text)) return { tier: 'grand', badge: /TOP PRIZE/i.test(text) ? 'TOP PRIZE' : '대상' };
+    if (/최우수상/.test(text)) return { tier: 'gold', badge: '최우수상' };
+    if (/우수상|은상|금상/.test(text)) return { tier: 'cobalt', badge: text.match(/우수상|은상|금상/)[0] };
+    if (/동상/.test(text)) return { tier: 'bronze', badge: '동상' };
+    var m = text.match(/특별상|장려상|입선|표창/);
+    return { tier: 'special', badge: m ? m[0] : '수상' };
+  }
+  function awardMergeKey(date, title) {
+    // 같은 팀 프로젝트로 공동 수상한 항목은 트로피 하나로 합치고 수상자 모두를 표기한다.
+    var clean = title.replace(/202\d년?\s*/g, '').replace(/\([^)]*\)/g, '').replace(/\s+/g, '');
+    return date + '|' + clean;
+  }
+  var allTrophies = [];
+  var seenTrophies = Object.create(null);
+  team.forEach(function (member, mIdx) {
+    (member.career || []).forEach(function (row) {
+      var date = row[0], title = row[1];
+      if (!AWARD_RE.test(title)) return;
+      var key = awardMergeKey(date, title);
+      if (seenTrophies[key]) {
+        if (seenTrophies[key].members.indexOf(mIdx) === -1) seenTrophies[key].members.push(mIdx);
+        return;
+      }
+      var cls = classifyAward(title);
+      var sortKey = date.replace(/[^\d.]/g, '').replace(/^(\d{4})$/, '$1.00');
+      var entry = { date: date, title: title, tier: cls.tier, badge: cls.badge, members: [mIdx], sortKey: sortKey };
+      seenTrophies[key] = entry;
+      allTrophies.push(entry);
+    });
+  });
+  allTrophies.sort(function (a, b) { return b.sortKey.localeCompare(a.sortKey); });
+
+  var shelfStack = document.getElementById('shelfStack');
+  var trophyNum = document.getElementById('trophyNum');
+  var trTier = document.getElementById('trTier');
+  var trTitle = document.getElementById('trTitle');
+  var trDate = document.getElementById('trDate');
+  var trWho = document.getElementById('trWho');
+  var filterBar = document.getElementById('trophyFilters');
+  var activeTier = 'all', pinnedIdx = 0, shelfVisible = false, spawnTimers = [], countRaf = 0;
+
+  function shelfCols() {
+    var w = shelfStack.clientWidth || window.innerWidth;
+    if (w < 460) return 3;
+    if (w < 680) return 4;
+    if (w < 980) return 5;
+    return 7;
+  }
+  function filteredTrophies() {
+    return activeTier === 'all' ? allTrophies : allTrophies.filter(function (item) { return item.tier === activeTier; });
+  }
+  function showReadout(item) {
+    if (!item) return;
+    trTier.textContent = item.badge;
+    trTitle.textContent = item.title;
+    trDate.textContent = item.date;
+    trWho.innerHTML = item.members.map(function (mIdx) {
+      return '<button class="tr-who" type="button" data-member="' + mIdx + '">' + esc(team[mIdx].name) + '</button>';
+    }).join(' · ');
+  }
+  trWho.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.tr-who');
+    if (!btn) return;
+    fill(+btn.dataset.member);
+    if (ev.detail > 0) quiet(document.getElementById('pfClose'));
+    dlg.showModal();
+    careerHint();
+  });
+
+  function clearSpawn() {
+    spawnTimers.forEach(clearTimeout);
+    spawnTimers = [];
+    if (countRaf) cancelAnimationFrame(countRaf);
+  }
+  function animateCount(target, totalMs) {
+    if (reduce || totalMs <= 0) { trophyNum.textContent = target; return; }
+    var start = performance.now();
+    function tick(now) {
+      var progress = clamp((now - start) / totalMs);
+      trophyNum.textContent = Math.round(progress * target);
+      if (progress < 1) countRaf = requestAnimationFrame(tick);
+    }
+    countRaf = requestAnimationFrame(tick);
+  }
+
+  function renderShelf(animate) {
+    clearSpawn();
+    var list = filteredTrophies();
+    var cols = shelfCols();
+    shelfStack.innerHTML = '';
+    shelfStack.classList.remove('has-focus');
+    pinnedIdx = 0;
+    showReadout(list[0]);
+
+    var buttons = [];
+    for (var r = 0; r < list.length; r += cols) {
+      var chunk = list.slice(r, r + cols);
+      var rowEl = document.createElement('div');
+      rowEl.className = 'shelf-row';
+      var itemsEl = document.createElement('div');
+      itemsEl.className = 'shelf-items';
+      chunk.forEach(function (item, cIdx) {
+        var idx = r + cIdx;
+        var spec = TROPHY_TIERS[item.tier];
+        var whoNames = item.members.map(function (mIdx) { return team[mIdx].name; }).join(', ');
+        var btn = document.createElement('button');
+        btn.className = 'trophy' + (idx === 0 ? ' active' : '');
+        btn.type = 'button';
+        btn.dataset.idx = idx;
+        btn.style.setProperty('--tscale', spec.scale);
+        btn.setAttribute('aria-label', item.date + ' ' + item.title + ' (' + whoNames + ')');
+        btn.innerHTML = '<span class="trophy-wrap"><img src="' + spec.img + '" alt="" decoding="async"></span>';
+        itemsEl.appendChild(btn);
+        buttons.push(btn);
+      });
+      var plankEl = document.createElement('div');
+      plankEl.className = 'shelf-plank';
+      plankEl.setAttribute('aria-hidden', 'true');
+      rowEl.appendChild(itemsEl);
+      rowEl.appendChild(plankEl);
+      shelfStack.appendChild(rowEl);
+    }
+
+    if (!animate || reduce) {
+      buttons.forEach(function (btn) { btn.classList.add('placed'); });
+      trophyNum.textContent = list.length;
+      return;
+    }
+    trophyNum.textContent = '0';
+    var stepMs = Math.min(72, Math.max(36, Math.round(1450 / Math.max(1, buttons.length))));
+    animateCount(list.length, stepMs * buttons.length + 220);
+    buttons.forEach(function (btn, idx) {
+      spawnTimers.push(setTimeout(function () {
+        btn.classList.add('placed', 'just-landed');
+      }, idx * stepMs));
+    });
+  }
+
+  function setActiveTrophy(idx, pin) {
+    var list = filteredTrophies();
+    if (!list[idx]) return;
+    if (pin) pinnedIdx = idx;
+    var prev = shelfStack.querySelector('.trophy.active');
+    if (prev) prev.classList.remove('active');
+    var next = shelfStack.querySelector('.trophy[data-idx="' + idx + '"]');
+    if (next) next.classList.add('active');
+    showReadout(list[idx]);
+  }
+  shelfStack.addEventListener('pointerover', function (ev) {
+    var btn = ev.target.closest('.trophy');
+    if (!btn) return;
+    shelfStack.classList.add('has-focus');
+    setActiveTrophy(+btn.dataset.idx, false);
+  });
+  shelfStack.addEventListener('pointermove', function (ev) {
+    var btn = ev.target.closest('.trophy');
+    if (!btn) return;
+    var rect = btn.getBoundingClientRect();
+    var rx = ((ev.clientY - rect.top) / rect.height - .5) * -14;
+    var ry = ((ev.clientX - rect.left) / rect.width - .5) * 18;
+    btn.style.setProperty('--rx', rx.toFixed(1) + 'deg');
+    btn.style.setProperty('--ry', ry.toFixed(1) + 'deg');
+  });
+  shelfStack.addEventListener('pointerout', function (ev) {
+    var btn = ev.target.closest('.trophy');
+    if (btn) { btn.style.removeProperty('--rx'); btn.style.removeProperty('--ry'); }
+    if (!shelfStack.contains(ev.relatedTarget)) {
+      shelfStack.classList.remove('has-focus');
+      setActiveTrophy(pinnedIdx, false);
+    }
+  });
+  shelfStack.addEventListener('focusin', function (ev) {
+    var btn = ev.target.closest('.trophy');
+    if (!btn) return;
+    shelfStack.classList.add('has-focus');
+    setActiveTrophy(+btn.dataset.idx, false);
+  });
+  shelfStack.addEventListener('focusout', function (ev) {
+    if (!shelfStack.contains(ev.relatedTarget)) {
+      shelfStack.classList.remove('has-focus');
+      setActiveTrophy(pinnedIdx, false);
+    }
+  });
+  shelfStack.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.trophy');
+    if (!btn) return;
+    setActiveTrophy(+btn.dataset.idx, true);
+  });
+  filterBar.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.tf-btn');
+    if (!btn) return;
+    activeTier = btn.dataset.tier;
+    Array.prototype.forEach.call(filterBar.querySelectorAll('.tf-btn'), function (b) {
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    renderShelf(true);
+  });
+  document.getElementById('trophyReplay').addEventListener('click', function () { renderShelf(true); });
+
+  var lastCols = shelfCols();
+  window.addEventListener('resize', function () {
+    var c = shelfCols();
+    if (c !== lastCols) { lastCols = c; renderShelf(false); }
+  });
+  renderShelf(false);
+  if ('IntersectionObserver' in window && !reduce) {
+    var trophyObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting && !shelfVisible) {
+          shelfVisible = true;
+          renderShelf(true);
+          trophyObs.disconnect();
+        }
+      });
+    }, { threshold: .14 });
+    trophyObs.observe(document.getElementById('trophies'));
+  }
 })();
 </script>
 </body>
