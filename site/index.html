@@ -600,7 +600,19 @@
         ['2022', '제20회 전남대학교 창업아이템 경진대회 입선 (팀장)'],
         ['2022', '코딩동아리 세미콜론']
       ] },
-    { name: '장민호', role: '팀원', email: 'jjmh.0939@gmail.com', photo: 'assets/team/jang-minho.webp', pos: '50% 20%', intro: '', career: [], photos: 0 }
+    { name: '장민호', role: '팀원', email: 'jjmh.0939@gmail.com', photo: 'assets/team/jang-minho.webp', pos: '50% 20%', intro: '', photos: 0,
+      career: [
+        ['2026.11', '2026년 후반기 군학연계 프로그램 프로젝트 성과발표회 대상, 호국실록'],
+        ['2026.10', '2026년 전소중 부트캠프 AI기반 지역사회 문제해결톤 동상, 김장철'],
+        ['2026.09', '제3회 호남권 SW 창업 아이디어 경진대회 대상'],
+        ['2026.08', 'AI융합 문제발굴 산학연계 해커톤 동상, 마니오'],
+        ['2026.07', '6차년도 J-Curve Next 스타트업 부트캠프 대상, 가늠 (1등상)'],
+        ['2026.07', '2026년 하계 빅데이터 캠프 빅데이터 인텔리전스 AI&No-code 해커톤 우수상'],
+        ['2026.02', '제3회 학생프로젝트 성과공유Day 금상 (WE-Meet)'],
+        ['2026.01', '2025 동계 AI기반 창업 창의력 Jump-UP 프로그램 우수상, PillPoint'],
+        ['2026.01', '2025 인공지능 컨소시엄 Advance Inclusion Benefit 사회공헌 아이디어 경진대회 동상, 가디언아이'],
+        ['2026', '제4회 달빛동맹 청년 이노베이터 챌린지 달빛상생 아이디어상 (조선이공대학교 총장상)']
+      ] }
   ];
   var tints = ['--p1','--p4','--p5'];
   team.forEach(function (m, i) { m.tint = tints[i % tints.length]; });
@@ -987,13 +999,13 @@
       { img: 'assets/trophies/special.webp', scale: .90 }
     ] }
   };
-  var AWARD_RE = /(대상|TOP PRIZE|최우수상|우수상|금상|은상|동상|특별상|장려상|입선|표창)/i;
+  var AWARD_RE = /(대상|TOP PRIZE|최우수상|우수상|금상|은상|동상|특별상|장려상|아이디어상|입선|표창)/i;
   function classifyAward(text) {
     if (/대상|TOP PRIZE/i.test(text)) return { tier: 'grand', badge: /TOP PRIZE/i.test(text) ? 'TOP PRIZE' : '대상' };
     if (/최우수상/.test(text)) return { tier: 'gold', badge: '최우수상' };
     if (/우수상|은상|금상/.test(text)) return { tier: 'cobalt', badge: text.match(/우수상|은상|금상/)[0] };
     if (/동상/.test(text)) return { tier: 'bronze', badge: '동상' };
-    var m = text.match(/특별상|장려상|입선|표창/);
+    var m = text.match(/특별상|장려상|아이디어상|입선|표창/);
     return { tier: 'special', badge: m ? m[0] : '수상' };
   }
   function awardMergeKey(date, title) {
