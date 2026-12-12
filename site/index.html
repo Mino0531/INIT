@@ -13,13 +13,15 @@
   :root {
     --bg:#f4f5f8; --surface:#ffffff; --ink:#12142b; --muted:#666b85; --line:#d9dce8;
     --accent:#2740ff; --accent-ink:#ffffff;
-    --p1:#dfe4ff; --p2:#2740ff; --p3:#12142b; --p4:#c3ccf7; --p5:#e8eaf2; --p6:#8c9af2;
+    --p1:#dfe4ff; --p2:#2740ff; --p3:#12142b; --p4:#c3ccf7; --p5:#e8eaf2; --p6:#3a4fe0;
+    --ct1:#12142b; --ct2:#ffffff; --ct3:#eef0fa; --ct4:#12142b; --ct5:#12142b; --ct6:#ffffff;
     --edge:clamp(20px,6vw,96px);
   }
   [data-theme="dark"] {
     --bg:#0b0d1c; --surface:#171a30; --ink:#eef0fa; --muted:#9aa0bd; --line:#272b47;
     --accent:#7587ff; --accent-ink:#0b0d1c;
     --p1:#1d2350; --p2:#7587ff; --p3:#eef0fa; --p4:#2b3373; --p5:#171a30; --p6:#4a59c9;
+    --ct1:#eef0fa; --ct2:#0b0d1c; --ct3:#0b0d1c; --ct4:#eef0fa; --ct5:#eef0fa; --ct6:#ffffff;
   }
   * { box-sizing:border-box; margin:0; }
   html { scroll-behavior:smooth; }
@@ -46,9 +48,14 @@
   .pin { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; touch-action:pan-y; --pw:clamp(170px,22vw,320px); }
   .pin.row-ready { cursor:grab; }
   .pin.dragging { cursor:grabbing; user-select:none; }
-  .hero-copy { position:absolute; left:var(--edge); bottom:15vh; z-index:3; }
-  .hero h1 { font-size:clamp(36px,5vw,72px); font-weight:700; letter-spacing:-.02em; line-height:1.25; }
+  .hero-copy { position:absolute; left:var(--edge); bottom:13vh; z-index:3; }
+  .hero h1 { font-size:clamp(36px,5vw,72px); font-weight:700; letter-spacing:-.025em; line-height:1.22; }
   .hero-copy p { margin-top:1em; font-size:clamp(17px,1.4vw,20px); line-height:1.6; color:var(--muted); max-width:32ch; }
+  .hero-cue { margin-top:26px; display:inline-flex; align-items:center; gap:10px; border:0; background:none; padding:6px 0; font:inherit; font-size:15px; font-weight:600; color:var(--ink); cursor:pointer; }
+  .hero-cue .cue-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); animation:cuePulse 2.2s ease-out infinite; }
+  .hero-cue span:last-child { text-decoration:underline; text-underline-offset:5px; text-decoration-color:color-mix(in srgb, var(--ink) 32%, transparent); transition:text-decoration-color .2s, color .2s; }
+  .hero-cue:hover span:last-child { color:var(--accent); text-decoration-color:var(--accent); }
+  @keyframes cuePulse { 0% { box-shadow:0 0 0 0 color-mix(in srgb, var(--accent) 48%, transparent); } 70% { box-shadow:0 0 0 9px transparent; } 100% { box-shadow:0 0 0 0 transparent; } }
   .row-copy { position:absolute; left:var(--edge); right:var(--edge); top:14vh; z-index:3; opacity:0; }
   .row-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px 24px; flex-wrap:wrap; }
   .more { background:none; border:0; padding:0; font:inherit; font-size:16px; color:var(--muted); cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
@@ -56,9 +63,20 @@
   .row-copy h2 { font-size:clamp(26px,2.9vw,40px); font-weight:700; letter-spacing:-.02em; line-height:1.35; }
   .row-copy p { color:var(--muted); margin-top:.4em; }
   .photo { position:absolute; left:50%; top:50%; width:var(--pw); will-change:transform; }
-  .photo .ph { height:calc(var(--pw) * .72); border-radius:14px; background:var(--c); position:relative; overflow:hidden;
+  .photo .ph { height:calc(var(--pw) * .72); border-radius:16px; background:var(--c); position:relative; overflow:hidden;
     box-shadow:0 1px 2px rgba(18,20,43,.08), 0 calc(18px + 14px * var(--lift,0)) calc(36px + 24px * var(--lift,0)) -20px rgba(18,20,43,calc(.3 + .25 * var(--lift,0))); }
-  .photo .ph::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg, rgba(255,255,255,.22), transparent 55%); }
+  .photo .ph::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg, rgba(255,255,255,.22), transparent 55%); pointer-events:none; }
+  .ph-art { position:absolute; inset:0; padding:clamp(14px,1.6vw,22px); display:flex; flex-direction:column; justify-content:space-between; color:var(--ct,#ffffff); z-index:1; }
+  .ph-art::before { content:''; position:absolute; inset:0; opacity:.22; pointer-events:none;
+    background-image:radial-gradient(currentColor 1px, transparent 1px); background-size:18px 18px;
+    -webkit-mask-image:radial-gradient(circle at 86% 18%, #000 0%, transparent 66%); mask-image:radial-gradient(circle at 86% 18%, #000 0%, transparent 66%); }
+  .ph-top { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:clamp(11px,.85vw,13px); font-weight:600; opacity:.86; position:relative; z-index:1; }
+  .ph-date { font-variant-numeric:tabular-nums; opacity:.78; }
+  .ph-title { font-size:clamp(15px,1.45vw,22px); font-weight:700; letter-spacing:-.02em; line-height:1.25; max-width:13ch; position:relative; z-index:1; }
+  .gal-ph { position:relative; overflow:hidden; }
+  .gal-ph .ph-art { padding:18px; }
+  .gal-ph .ph-title { font-size:19px; }
+  .gal-ph .ph-top { font-size:12px; }
   .photo figcaption { position:absolute; top:100%; left:0; transform:scale(var(--capscale,1)); transform-origin:left top; padding-top:12px; font-size:15px; line-height:1.45; opacity:var(--cap,0); white-space:nowrap; }
   .photo figcaption b { display:block; font-weight:600; }
   .photo figcaption span { color:var(--muted); font-size:14px; }
@@ -145,26 +163,53 @@
   @media (max-width:800px) { .about { grid-template-columns:1fr; } }
 
   /* work */
-  .work-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(16px,2vw,28px); row-gap:clamp(36px,6vh,64px); }
-  .work-item { grid-column:span 12; display:block; }
+  .work-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(18px,2.2vw,30px); row-gap:clamp(42px,6.5vh,72px); }
+  .work-item { grid-column:span 12; display:block; width:100%; text-align:left; background:none; border:0; padding:0; color:inherit; font:inherit; cursor:pointer; }
   .work-item.w7 { grid-column:span 7; }
   .work-item.w5 { grid-column:span 5; }
-  .shot { border-radius:20px; background:var(--c); overflow:hidden; display:grid; place-items:center; aspect-ratio:21/9; }
+  .shot { position:relative; border-radius:22px; background:var(--c); overflow:hidden; display:grid; place-items:center; aspect-ratio:21/9; padding:clamp(22px,3vw,42px); }
+  .shot::before { content:''; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(circle at 82% 18%, rgba(255,255,255,.22), transparent 54%), radial-gradient(circle at 14% 88%, rgba(18,20,43,.18), transparent 52%); }
   .w7 .shot { aspect-ratio:7/5; }
   .w5 .shot { aspect-ratio:1/1; }
-  .ui { width:46%; aspect-ratio:16/10; background:var(--surface); border-radius:10px; padding:5%; display:grid; gap:9%; align-content:start;
-    box-shadow:0 24px 50px -22px rgba(18,20,43,.55); transition:transform .35s cubic-bezier(.2,.7,.2,1); }
-  .ui.phone { width:27%; aspect-ratio:9/17; border-radius:18px; padding:9% 7%; gap:5%; }
-  .ui span { height:8px; border-radius:4px; background:var(--line); }
-  .ui span:nth-child(1) { width:40%; background:var(--accent); }
-  .ui span:nth-child(2) { width:82%; }
-  .ui span:nth-child(3) { width:62%; }
-  .work-item:hover .ui, .work-item:focus-visible .ui { transform:translateY(-8px); }
-  .work-meta { display:flex; justify-content:space-between; gap:16px; margin-top:16px; }
-  .work-meta h3 { font-size:20px; font-weight:700; letter-spacing:-.01em; line-height:1.4; }
-  .work-meta p { color:var(--muted); font-size:16px; }
-  .work-meta time { color:var(--muted); font-size:15px; font-variant-numeric:tabular-nums; }
-  @media (max-width:800px) { .work-item.w7, .work-item.w5 { grid-column:span 12; } .shot, .w7 .shot, .w5 .shot { aspect-ratio:4/3; } }
+  .ui { position:relative; z-index:1; width:min(74%, 520px); background:var(--surface); color:var(--ink); border-radius:14px; padding:clamp(16px,2vw,24px); display:grid; gap:14px;
+    box-shadow:0 28px 60px -24px rgba(18,20,43,.52); transition:transform .38s cubic-bezier(.2,.7,.2,1); }
+  .ui.phone { width:min(58%, 248px); border-radius:24px; padding:18px 16px; gap:12px; }
+  .ui-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:12px; color:var(--muted); }
+  .ui-dots { display:flex; gap:5px; }
+  .ui-dots i { width:7px; height:7px; border-radius:50%; background:var(--line); display:block; }
+  .ui-dots i:first-child { background:var(--accent); }
+  .ui-kpi { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .ui-kpi div { background:color-mix(in srgb, var(--bg) 82%, transparent); border-radius:10px; padding:10px; }
+  .ui-kpi b { display:block; font-size:clamp(14px,1.2vw,18px); font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink); }
+  .ui-kpi span { display:block; font-size:11px; color:var(--muted); margin-top:2px; }
+  .ui-bars { display:grid; gap:8px; }
+  .ui-row { display:grid; grid-template-columns:5.2em 1fr 2.6em; gap:8px; align-items:center; font-size:12px; color:var(--muted); }
+  .ui-track { height:7px; border-radius:999px; background:color-mix(in srgb, var(--ink) 8%, transparent); overflow:hidden; }
+  .ui-fill { display:block; height:100%; border-radius:999px; background:var(--accent); width:var(--w,60%); }
+  .ui-list { display:grid; gap:8px; }
+  .ui-pill { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 11px; border-radius:10px; background:color-mix(in srgb, var(--bg) 84%, transparent); font-size:12px; }
+  .ui-pill strong { color:var(--ink); font-weight:600; }
+  .ui-pill em { font-style:normal; color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; }
+  .work-item:hover .ui, .work-item:focus-visible .ui { transform:translateY(-8px) scale(1.015); }
+  .work-meta { display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:18px; }
+  .work-title-row { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .work-meta h3 { font-size:clamp(19px,1.5vw,22px); font-weight:700; letter-spacing:-.015em; line-height:1.35; }
+  .work-honor { font-size:13px; font-weight:600; color:var(--accent); }
+  .work-meta p { color:var(--muted); font-size:16px; margin-top:4px; max-width:52ch; }
+  .work-meta time { color:var(--muted); font-size:15px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .work-dlg { width:min(760px, calc(100vw - 32px)); }
+  .wd-body { padding:clamp(24px,3.4vw,42px); overflow-y:auto; }
+  .wd-award { color:var(--accent); font-size:14px; font-weight:700; margin-bottom:6px; }
+  .wd-body h3 { font-size:clamp(24px,2.5vw,34px); font-weight:700; letter-spacing:-.02em; line-height:1.3; padding-right:44px; }
+  .wd-summary { color:var(--muted); font-size:17px; line-height:1.65; margin-top:12px; }
+  .wd-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px 28px; margin-top:26px; padding-top:22px; border-top:1px solid var(--line); }
+  .wd-grid dt { font-size:13px; font-weight:700; color:var(--muted); margin-bottom:6px; }
+  .wd-grid dd { font-size:15px; line-height:1.6; color:var(--ink); }
+  .wd-members { display:flex; gap:10px; flex-wrap:wrap; }
+  .wd-member-btn { border:0; background:color-mix(in srgb, var(--ink) 7%, transparent); color:var(--ink); font:inherit; font-size:14px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer; transition:background-color .2s, color .2s; }
+  .wd-member-btn:hover { background:var(--accent); color:var(--accent-ink); }
+  @media (max-width:800px) { .work-item.w7, .work-item.w5 { grid-column:span 12; } .shot, .w7 .shot, .w5 .shot { aspect-ratio:4/3; } .ui { width:92%; } .ui.phone { width:72%; } .wd-grid { grid-template-columns:1fr; } }
 
   /* team */
   .team-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:clamp(16px,2vw,28px); row-gap:36px; }
@@ -294,6 +339,7 @@
       <div class="hero-copy">
         <h1>흩어진 아이디어를<br>돌아가는 제품으로.</h1>
         <p>INIT은 개발과 창업을 함께하는 팀입니다.</p>
+        <button class="hero-cue" id="heroCue" type="button"><span class="cue-dot" aria-hidden="true"></span><span>한 번 드래그하거나 눌러 실적 보기</span></button>
       </div>
       <div class="row-copy">
         <div class="row-head"><h2>지금까지 해 온 것들</h2><button class="more" id="galOpen" type="button" aria-haspopup="dialog">사진 전체 보기</button></div>
@@ -334,22 +380,9 @@
     </dl>
   </section>
 
-  <section class="sec" id="work">
-    <div class="sec-head"><h2>작업물</h2><a href="#work">작업물 전체 보기</a></div>
-    <div class="work-grid">
-      <a class="work-item" href="#work">
-        <div class="shot" style="--c:var(--p2)"><div class="ui"><span></span><span></span><span></span></div></div>
-        <div class="work-meta"><div><h3>프로젝트 이름</h3><p>이 프로젝트가 무엇인지 한 줄로 소개합니다.</p></div><time>2026</time></div>
-      </a>
-      <a class="work-item w7" href="#work">
-        <div class="shot" style="--c:var(--p1)"><div class="ui"><span></span><span></span><span></span></div></div>
-        <div class="work-meta"><div><h3>프로젝트 이름</h3><p>이 프로젝트가 무엇인지 한 줄로 소개합니다.</p></div><time>2026</time></div>
-      </a>
-      <a class="work-item w5" href="#work">
-        <div class="shot" style="--c:var(--p3)"><div class="ui phone"><span></span><span></span><span></span></div></div>
-        <div class="work-meta"><div><h3>프로젝트 이름</h3><p>이 프로젝트가 무엇인지 한 줄로 소개합니다.</p></div><time>2025</time></div>
-      </a>
-    </div>
+  <section class="sec" id="work" aria-labelledby="workHeading">
+    <div class="sec-head"><h2 id="workHeading">작업물</h2><p>수상과 현장 검증을 거친 대표 프로젝트 · 눌러서 상세 보기</p></div>
+    <div class="work-grid" id="workGrid"></div>
   </section>
 
   <section class="sec" id="team">
@@ -377,6 +410,22 @@
   <div class="legal"><span>© 2026 INIT</span><span>Seoul</span></div>
   <div class="wordmark" aria-hidden="true"><svg viewBox="0 0 69 23.7"><use href="#logo"/></svg></div>
 </footer>
+
+<dialog class="profile work-dlg" id="workDialog" aria-labelledby="wdTitle">
+  <button class="pf-close" id="wdClose" type="button" aria-label="프로젝트 상세 닫기">✕</button>
+  <div class="wd-body">
+    <p class="wd-award" id="wdAward"></p>
+    <h3 id="wdTitle"></h3>
+    <p class="wd-summary" id="wdSummary"></p>
+    <dl class="wd-grid">
+      <div><dt>대회 및 성과</dt><dd id="wdEvent"></dd></div>
+      <div><dt>진행 시기</dt><dd id="wdDate"></dd></div>
+      <div><dt>핵심 구현</dt><dd id="wdScope"></dd></div>
+      <div><dt>참여 팀원</dt><dd class="wd-members" id="wdMembers"></dd></div>
+    </dl>
+  </div>
+  <div class="pf-nav"><button id="wdPrev" type="button">이전 프로젝트</button><button id="wdNext" type="button">다음 프로젝트</button></div>
+</dialog>
 
 <dialog class="profile gallery" id="gallery" aria-labelledby="galTitle">
   <button class="pf-close" id="galClose" type="button" aria-label="사진 모음 닫기">✕</button>
@@ -568,27 +617,43 @@
   // hero: scattered photos settle into a flowing row as you scroll
   var hero = document.querySelector('.hero'), pin = hero.querySelector('.pin'), holder = pin.querySelector('.photos');
   var copy = pin.querySelector('.hero-copy'), rowCopy = pin.querySelector('.row-copy');
-  // 실적 사진 목록입니다. ['제목', '날짜', '사진 파일(없으면 생략)'] 순서이고, 띠와 '사진 전체 보기'에 같이 쓰입니다.
-  var items = [['해커톤 수상','2026.11'],['데모데이 발표','2026.08'],['서비스 출시','2026.05'],['창업 경진대회','2025.12'],['정기 세션','매주'],
-               ['팀 워크숍','2025.09'],['컨퍼런스 발표','2025.07'],['학술제 전시','2025.05'],['앱 스토어 등록','2025.04']];
+  // 실적 카드 목록입니다. ['제목', '날짜', '수상/맥락', '사진 파일(없으면 생략)'] 순서이고, 띠와 '사진 전체 보기'에 같이 쓰입니다.
+  var items = [
+    ['에듀팜', '2026.09', '기술 창업 메이커톤 대상'],
+    ['PERSONA LAB', '2026.09', 'SW창업경진대회 최우수상'],
+    ['SuppMatch', '2026.08', '한-베 INNO. STAR TOP PRIZE'],
+    ['마을 생활 관리소', '2026.08', '자활사업 공모전 대상'],
+    ['장병 체력훈련 시스템', '2026.11', '군학연계 성과발표회 동상'],
+    ['꼬물꼬물', '2026.10', '캡스톤·AI해커톤 최우수상'],
+    ['BLOCK AI*26', '2026.11', '블록체인 AI 해커톤 우수상'],
+    ['K-Persona Panel', '2026.04', '학생 창업유망팀 U300 최우수상'],
+    ['가디언아이', '2026.01', 'AI 사회공헌 경진대회 동상']
+  ];
   // x, y as a fraction of the viewport from its centre; rotation in degrees; scale
   var scatter = [[-.38,-.24,-8,.78],[-.19,-.31,5,.58],[-.02,-.20,-3,.86],[.17,-.32,9,.64],[.36,-.22,-6,.80],
                  [.24,.02,4,.70],[.41,.17,10,.60],[.22,.31,-10,.74],[.42,.42,6,.56]];
+  function cardArt(d) {
+    if (d[3]) return '';
+    return '<div class="ph-art"><div class="ph-top"><span>' + esc(d[2]) + '</span><span class="ph-date">' + esc(d[1]) + '</span></div><div class="ph-title">' + esc(d[0]) + '</div></div>';
+  }
+  function bg(d) { return d[3] ? ' style="background:url(\'' + d[3] + '\') center/cover no-repeat"' : ''; }
   var cards = items.map(function (d, i) {
+    var slot = i % 6 + 1;
     var f = document.createElement('figure');
     f.className = 'photo';
-    f.style.setProperty('--c', 'var(--p' + (i % 6 + 1) + ')');
-    f.innerHTML = '<div class="ph"' + bg(d) + '></div><figcaption><b>' + d[0] + '</b><span>' + d[1] + '</span></figcaption>';
+    f.style.setProperty('--c', 'var(--p' + slot + ')');
+    f.style.setProperty('--ct', 'var(--ct' + slot + ')');
+    f.innerHTML = '<div class="ph"' + bg(d) + '>' + cardArt(d) + '</div><figcaption><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + ' · ' + esc(d[2]) + '</span></figcaption>';
     holder.appendChild(f);
     return f;
   });
-  function bg(d) { return d[2] ? ' style="background:url(\'' + d[2] + '\') center/cover no-repeat"' : ''; }
 
   // "사진 전체 보기": 띠에 흐르는 사진을 한 화면에 모아 보여 준다
   var gal = document.getElementById('gallery'), galOpen = document.getElementById('galOpen'), galClose = document.getElementById('galClose');
   document.getElementById('galCount').textContent = items.length;
   document.getElementById('galGrid').innerHTML = items.map(function (d, i) {
-    return '<figure style="--c:var(--p' + (i % 6 + 1) + ')"><div class="gal-ph"' + bg(d) + '></div><figcaption><b>' + d[0] + '</b><span>' + d[1] + '</span></figcaption></figure>';
+    var slot = i % 6 + 1;
+    return '<figure style="--c:var(--p' + slot + ');--ct:var(--ct' + slot + ')"><div class="gal-ph"' + bg(d) + '>' + cardArt(d) + '</div><figcaption><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + ' · ' + esc(d[2]) + '</span></figcaption></figure>';
   }).join('');
   galOpen.addEventListener('click', function (ev) {
     if (ev.detail > 0) { quiet(galOpen); quiet(galClose); }
@@ -599,6 +664,120 @@
   gal.addEventListener('click', function (ev) { if (ev.target === gal) gal.close(); });
   gal.addEventListener('close', function () { loud(galClose); });
   galOpen.addEventListener('blur', function () { if (!gal.open) loud(galOpen); });
+  document.getElementById('heroCue').addEventListener('click', function () {
+    inside = false;
+    window.scrollTo({ top: heroSettleY(), behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  // flagship works derived from verified team projects
+  var works = [
+    {
+      title: '에듀팜',
+      honor: '대상 · 한국연구재단 이사장상',
+      date: '2026.09',
+      event: '2026 기술 창업 메이커톤 캠프 대상 (팀장)',
+      summary: '교육과 스마트팜 재배 경험을 연결해 학습자가 환경 데이터를 직접 관찰하고 제어할 수 있도록 설계한 메이커톤 대상작입니다.',
+      scope: '하드웨어 센서 연동, 대시보드 프로토타입, 교육 시나리오 설계',
+      members: [0],
+      span: '',
+      bg: 'var(--p2)',
+      preview: '<div class="ui"><div class="ui-bar"><div class="ui-dots"><i></i><i></i><i></i></div><span>EduFarm Telemetry</span></div>' +
+        '<div class="ui-kpi"><div><b>23.4°C</b><span>온도</span></div><div><b>64%</b><span>습도</span></div><div><b>정상</b><span>자동 제어</span></div></div>' +
+        '<div class="ui-bars"><div class="ui-row"><span>광량 목표</span><div class="ui-track"><i class="ui-fill" style="--w:84%"></i></div><span>84%</span></div>' +
+        '<div class="ui-row"><span>수분 밸런스</span><div class="ui-track"><i class="ui-fill" style="--w:72%"></i></div><span>72%</span></div></div></div>'
+    },
+    {
+      title: 'PERSONA LAB',
+      honor: '최우수상 · SW창업경진대회',
+      date: '2026.09',
+      event: '2026년 SW창업경진대회 최우수상 · 학생 창업유망팀 U300 최우수상 연계',
+      summary: '초기 제품과 아이디어를 실제 인터뷰 전에 다양한 사용자 페르소나 패널로 빠르게 사전 검증하는 AI 리서치 워크스페이스입니다.',
+      scope: '합성 페르소나 생성 파이프라인, 설문·반응 분포 시각화, 리포트 자동화',
+      members: [0],
+      span: ' w7',
+      bg: 'var(--p1)',
+      preview: '<div class="ui"><div class="ui-bar"><div class="ui-dots"><i></i><i></i><i></i></div><span>Persona Panel</span></div>' +
+        '<div class="ui-bars"><div class="ui-row"><span>도입 의향</span><div class="ui-track"><i class="ui-fill" style="--w:82%"></i></div><span>82%</span></div>' +
+        '<div class="ui-row"><span>가격 수용</span><div class="ui-track"><i class="ui-fill" style="--w:67%"></i></div><span>67%</span></div>' +
+        '<div class="ui-row"><span>재사용률</span><div class="ui-track"><i class="ui-fill" style="--w:78%"></i></div><span>78%</span></div></div></div>'
+    },
+    {
+      title: 'SuppMatch',
+      honor: 'TOP PRIZE · 한-베 INNO. STAR',
+      date: '2026.08',
+      event: '2026 한-베 INNO. STAR 대학생 창업 해커톤 TOP PRIZE',
+      summary: '한-베 글로벌 창업 해커톤에서 최고상을 수상한 공급·파트너 매칭 프로토타입으로, 조건 기반 탐색과 빠른 비교 흐름에 집중했습니다.',
+      scope: '매칭 스코어링 UX, 모바일 우선 탐색 인터페이스, 글로벌 피칭 데모',
+      members: [0],
+      span: ' w5',
+      bg: 'var(--p3)',
+      preview: '<div class="ui phone"><div class="ui-bar"><div class="ui-dots"><i></i><i></i><i></i></div><span>SuppMatch</span></div>' +
+        '<div class="ui-list"><div class="ui-pill"><strong>파트너 A</strong><em>96%</em></div>' +
+        '<div class="ui-pill"><strong>파트너 B</strong><em>91%</em></div>' +
+        '<div class="ui-pill"><strong>파트너 C</strong><em>87%</em></div></div></div>'
+    },
+    {
+      title: '장병 맞춤형 체력훈련 시스템',
+      honor: '동상 · 군학연계 성과발표회',
+      date: '2026.11',
+      event: '2026년 후반기 군학연계 프로그램 프로젝트 성과발표회 동상',
+      summary: '김경환·박진한이 함께 참여한 공동 프로젝트로, 개인별 기초 체력 수준에 맞춰 훈련 강도와 회복 주기를 제안하는 시스템입니다.',
+      scope: '맞춤형 루틴 추천 로직, 훈련 이력 대시보드, 팀 공동 발표',
+      members: [0, 3],
+      span: '',
+      bg: 'var(--p4)',
+      preview: '<div class="ui"><div class="ui-bar"><div class="ui-dots"><i></i><i></i><i></i></div><span>Training Readiness</span></div>' +
+        '<div class="ui-kpi"><div><b>4주</b><span>적응 플랜</span></div><div><b>91%</b><span>달성률</span></div><div><b>안정</b><span>피로도</span></div></div>' +
+        '<div class="ui-bars"><div class="ui-row"><span>지구력 구간</span><div class="ui-track"><i class="ui-fill" style="--w:88%"></i></div><span>88%</span></div>' +
+        '<div class="ui-row"><span>근력 세션</span><div class="ui-track"><i class="ui-fill" style="--w:76%"></i></div><span>76%</span></div></div></div>'
+    }
+  ];
+  var workGrid = document.getElementById('workGrid'), wdDlg = document.getElementById('workDialog'), wdCur = 0;
+  workGrid.innerHTML = works.map(function (w, i) {
+    return '<button class="work-item' + w.span + '" type="button" data-wi="' + i + '" aria-haspopup="dialog">' +
+      '<div class="shot" style="--c:' + w.bg + '">' + w.preview + '</div>' +
+      '<div class="work-meta"><div><div class="work-title-row"><h3>' + esc(w.title) + '</h3><span class="work-honor">' + esc(w.honor) + '</span></div>' +
+      '<p>' + esc(w.summary) + '</p></div><time>' + esc(w.date) + '</time></div></button>';
+  }).join('');
+  function fillWork(i) {
+    wdCur = (i + works.length) % works.length;
+    var w = works[wdCur];
+    document.getElementById('wdAward').textContent = w.honor;
+    document.getElementById('wdTitle').textContent = w.title;
+    document.getElementById('wdSummary').textContent = w.summary;
+    document.getElementById('wdEvent').textContent = w.event;
+    document.getElementById('wdDate').textContent = w.date;
+    document.getElementById('wdScope').textContent = w.scope;
+    document.getElementById('wdMembers').innerHTML = w.members.map(function (mIdx) {
+      return '<button class="wd-member-btn" type="button" data-member="' + mIdx + '">' + esc(team[mIdx].name) + ' 프로필</button>';
+    }).join('');
+    wdDlg.querySelector('.wd-body').scrollTop = 0;
+  }
+  workGrid.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.work-item');
+    if (!btn) return;
+    fillWork(+btn.dataset.wi);
+    if (ev.detail > 0) { quiet(btn); quiet(document.getElementById('wdClose')); }
+    wdDlg.showModal();
+  });
+  document.getElementById('wdMembers').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.wd-member-btn');
+    if (!btn) return;
+    wdDlg.close();
+    fill(+btn.dataset.member);
+    if (ev.detail > 0) quiet(document.getElementById('pfClose'));
+    dlg.showModal();
+    careerHint();
+  });
+  document.getElementById('wdClose').addEventListener('click', function () { wdDlg.close(); });
+  document.getElementById('wdPrev').addEventListener('click', function () { fillWork(wdCur - 1); });
+  document.getElementById('wdNext').addEventListener('click', function () { fillWork(wdCur + 1); });
+  wdDlg.addEventListener('click', function (ev) { if (ev.target === wdDlg) wdDlg.close(); });
+  wdDlg.addEventListener('close', function () { loud(document.getElementById('wdClose')); });
+  wdDlg.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowLeft') fillWork(wdCur - 1);
+    if (ev.key === 'ArrowRight') fillWork(wdCur + 1);
+  });
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var offset = 0, hover = false, hot = -1, grow = items.map(function () { return 0; }), t = 0, last = performance.now();
   var snapLock = 0;
@@ -622,7 +801,7 @@
     }
   }
   window.addEventListener('wheel', function (ev) {
-    if (ev.deltaY > 6 && currentHeroQ() < .95 && !dlg.open && !gal.open) triggerHeroSnap();
+    if (ev.deltaY > 6 && currentHeroQ() < .95 && !dlg.open && !gal.open && !wdDlg.open) triggerHeroSnap();
   }, { passive: true });
   var touchY = 0;
   pin.addEventListener('touchstart', function (ev) {
