@@ -50,6 +50,13 @@
   .nav ul a { position:relative; padding:4px 0; transition:color .2s; }
   .nav ul a:hover, .nav ul a.active { color:var(--ink); }
   .nav ul a.active::after { content:''; position:absolute; left:0; right:0; bottom:-2px; height:2px; border-radius:2px; background:var(--accent); }
+  .nav ul { --ng:clamp(10px,1.6vw,22px); }
+  .nav .nav-more { display:flex; gap:var(--ng); max-width:0; opacity:0; overflow:hidden; margin-left:calc(-1 * var(--ng));
+    transition:max-width .38s cubic-bezier(.2,.7,.2,1), margin-left .38s cubic-bezier(.2,.7,.2,1), opacity .22s; }
+  .nav .nav-more a { padding-top:0; padding-bottom:0; }   /* 다른 메뉴 글자와 높이를 맞춘다 */
+  .nav:hover .nav-more, .nav:focus-within .nav-more { max-width:11em; opacity:1; margin-left:0; }
+  @media (hover:none) { .nav .nav-more { max-width:none; opacity:1; margin-left:0; overflow:visible; } }   /* 터치 화면에는 커서가 없으니 늘 보인다 */
+  @media (prefers-reduced-motion: reduce) { .nav .nav-more { transition:none; } }
   .nav .theme { width:34px; height:34px; flex-shrink:0; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; font-size:15px; line-height:1; transition:border-color .2s, background-color .2s; }
   .nav .theme:hover { border-color:var(--ink); }
   .nav .cta { padding:8px 15px; flex-shrink:0; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-size:15px; font-weight:600; transition:opacity .2s; }
@@ -57,8 +64,11 @@
   @media (max-width:640px) {
     .nav { gap:10px; padding:5px 5px 5px 14px; }
     .nav .mark svg { height:16px; }
-    .nav ul { gap:10px; font-size:13px; }
-    .nav ul li:last-child { display:none; }
+    .nav ul { --ng:10px; gap:10px; font-size:13px; }
+    .nav ul { min-width:0; overflow-x:auto; scrollbar-width:none; padding-right:14px; -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 16px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 16px), transparent); }
+    .nav ul::-webkit-scrollbar { display:none; }
+    .nav ul a { display:block; }
+    .nav ul a.active::after { bottom:0; }
     .nav .theme { width:32px; height:32px; font-size:14px; }
     .nav .cta { padding:7px 12px; font-size:13px; }
   }
@@ -251,9 +261,6 @@
   .member .face.has-photo > img { transition:transform .45s cubic-bezier(.2,.7,.2,1); }
   .member:hover .face, .member:focus-visible:not(.quiet) .face { transform:translateY(-6px); box-shadow:0 22px 42px -24px rgba(18,20,43,.45); }
   .member:hover .face.has-photo > img, .member:focus-visible:not(.quiet) .face.has-photo > img { transform:scale(1.04); }
-  .member .plus { position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
-    background:var(--surface); color:var(--ink); font-size:20px; line-height:1; transition:background-color .2s, color .2s; }
-  .member:hover .plus, .member:focus-visible:not(.quiet) .plus { background:var(--accent); color:var(--accent-ink); }
   .m-name { display:block; font-size:17px; font-weight:700; margin-top:12px; line-height:1.4; }
   .m-role { display:block; color:var(--muted); font-size:15px; }
   @media (max-width:800px) { .team-grid { grid-template-columns:repeat(2,1fr); } }
@@ -377,6 +384,8 @@
     <li><a href="#work">작업물</a></li>
     <li><a href="#team">팀</a></li>
     <li><a href="#history">연혁</a></li>
+    <!-- 공지와 아이디어는 따로 있는 페이지다. 바에 커서를 올리면(또는 키보드로 옮기면) 옆으로 펼쳐진다. -->
+    <li class="nav-more"><a href="notice.html">공지</a><a href="ideas.html">아이디어</a></li>
   </ul>
   <button class="theme" id="theme" aria-label="어두운 화면으로 전환">◐</button>
   <a class="cta" href="#contact">연락하기</a>
@@ -633,7 +642,7 @@
   function img(m, alt) { return m.photo ? '<img src="' + m.photo + '" alt="' + alt + '" loading="lazy" decoding="async" style="object-position:' + (m.pos || '50% 30%') + '">' : ''; }
   var grid = document.getElementById('teamGrid'), dlg = document.getElementById('profile'), cur = 0;
   grid.innerHTML = team.map(function (m, i) {
-    return '<button class="member" type="button" data-i="' + i + '" aria-haspopup="dialog"><span class="face' + (m.photo ? ' has-photo' : '') + '" style="display:block;background-color:var(' + m.tint + ')">' + img(m, '') + '<span class="plus" aria-hidden="true">+</span></span>' +
+    return '<button class="member" type="button" data-i="' + i + '" aria-haspopup="dialog"><span class="face' + (m.photo ? ' has-photo' : '') + '" style="display:block;background-color:var(' + m.tint + ')">' + img(m, '') + '</span>' +
            '<span class="m-name">' + m.name + '</span><span class="m-role">' + m.role + '</span></button>';
   }).join('');
   function fill(i) {
@@ -1372,6 +1381,25 @@
   window.addEventListener('scroll', updateScrollUI, { passive: true });
   window.addEventListener('resize', updateScrollUI, { passive: true });
   updateScrollUI();
+
+  // 좁은 화면에서는 메뉴가 옆으로 밀린다. 지금 보고 있는 구역의 메뉴가 항상 보이게 따라간다.
+  var navList = document.querySelector('.nav ul'), navWait = 0;
+  function navFollow() {
+    navWait = 0;
+    var act = navList.querySelector('a.active');
+    if (!act || navList.scrollWidth <= navList.clientWidth) return;
+    var left = act.offsetLeft - navList.offsetLeft, right = left + act.offsetWidth;
+    if (left < navList.scrollLeft + 12) navList.scrollLeft = Math.max(0, left - 24);
+    else if (right > navList.scrollLeft + navList.clientWidth - 12) navList.scrollLeft = right - navList.clientWidth + 24;
+  }
+  window.addEventListener('scroll', function () { if (!navWait) navWait = setTimeout(navFollow, 120); }, { passive: true });
+
+  // 공지·아이디어 페이지에 다녀오면 눌렀던 메뉴에 선택 표시(포커스)가 남아 바가 펼쳐진 채로 있었다.
+  // 마우스로 눌렀을 때와 페이지로 돌아왔을 때 그 표시를 풀어서 바가 다시 줄어들게 한다. 키보드로 옮길 때는 그대로 펼쳐진다.
+  var navBar = document.querySelector('.nav');
+  function navRelease() { if (navBar.contains(document.activeElement)) document.activeElement.blur(); }
+  navBar.querySelector('.nav-more').addEventListener('click', function (ev) { if (ev.detail > 0) navRelease(); });
+  window.addEventListener('pageshow', navRelease);
 
   // one-click email copy in footer
   var copyBtn = document.getElementById('footCopy'), copyNote = document.getElementById('footCopyNote'), copyTimer = 0;

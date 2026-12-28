@@ -1,0 +1,62 @@
+# 공지사항에 공고를 올리는 양식입니다. 팀원이 올린 글만 사이트 공지사항에 나타납니다.
+# 올리고 1~2분 뒤 사이트에 보이고, 이슈를 닫으면 공지사항에서 내려갑니다.
+name: 공고 등록
+description: 창업 프로그램, 경진대회, 해커톤, 메이커톤, 아이디어톤 공고를 공지사항에 올립니다.
+title: "[공고] "
+labels: ["공고"]
+body:
+  - type: markdown
+    attributes:
+      value: 위 제목 칸의 "[공고]" 뒤에 공고 이름을 적어 주세요. 예) [공고] 2027 광주 AI 창업 해커톤
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 종류
+      options:
+        - 해커톤
+        - 메이커톤
+        - 아이디어톤
+        - 경진대회
+        - 창업 프로그램
+    validations:
+      required: true
+  - type: input
+    id: org
+    attributes:
+      label: 주최 기관
+      placeholder: 예) 전남대학교 창업지원단
+  - type: input
+    id: start
+    attributes:
+      label: 접수 시작일
+      description: 모르면 비워 두세요.
+      placeholder: 2027-01-05
+  - type: input
+    id: end
+    attributes:
+      label: 접수 마감일
+      description: 마감일이 지나면 공지사항에서 자동으로 내려갑니다. 상시 접수면 비워 두세요.
+      placeholder: 2027-01-20
+  - type: input
+    id: link
+    attributes:
+      label: 링크
+      description: 공고 원문이나 신청 페이지 주소
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: 지역
+      placeholder: 예) 광주, 전국, 온라인
+  - type: input
+    id: target
+    attributes:
+      label: 대상
+      placeholder: 예) 대학생, 예비창업자
+  - type: textarea
+    id: memo
+    attributes:
+      label: 메모
+      description: 팀원에게 남길 한마디 (상금, 팀 구성 조건, 같이 나갈 사람 구함 등)

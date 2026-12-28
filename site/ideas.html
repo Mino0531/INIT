@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이디어 — INIT</title>
+<meta name="description" content="INIT 팀원이 떠오른 생각을 적고 관심이 모이는 주제를 그림으로 보는 공간입니다.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312142b'/%3E%3Ctext x='15' y='44' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='28' font-weight='800'%3Ei%3C/text%3E%3Ccircle cx='44' cy='40' r='7' fill='%232740ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="space.css">
+<!-- 첫 페이지에서 고른 밝은/어두운 화면을 그대로 이어 받는다 -->
+<script>try { var t = localStorage.getItem('init-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body class="sub">
+
+<!-- 로고. 원본은 assets/logo.svg. 글자는 주변 글자색을 따르고, 점은 --logo-dot 색(기본은 로고의 파란색)을 쓴다. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="4.5 4.2 69 23.7">
+    <g fill="currentColor">
+      <circle cx="9.87" cy="7.01" r="2.73"/>
+      <path d="M4.53 11.66h7.23v12.75h5.28v3.09H4.53v-3.09h3.70v-9.72h-3.70z"/>
+      <path d="M19.10 27.50V11.66h3.46v2.09c1.02-1.46 3.01-2.33 5.09-2.33c3.59 0 5.40 2.30 5.40 6.44v9.64h-3.49v-9.38c0-2.42-1.13-3.84-3.20-3.84c-2.14 0-3.77 1.67-3.77 4.05v9.17z"/>
+      <circle cx="42.16" cy="7.01" r="2.73"/>
+      <path d="M36.82 11.66h7.23v12.75h5.28v3.09H36.82v-3.09h3.70v-9.72h-3.70z"/>
+      <path d="M53.85 6.68h3.50v4.98h6.20v3.03h-6.20v9.11c0 .40.28.61.68.61h5.52v3.09h-5.74c-2.66 0-3.96-1.31-3.96-3.85v-8.96h-4.83v-3.03h4.83z"/>
+    </g>
+    <circle cx="70.72" cy="25.07" r="2.72" style="fill:var(--logo-dot,#215DDF)"/>
+  </symbol>
+</svg>
+
+<header class="nav" aria-label="주요 메뉴">
+  <a class="mark" href="index.html" aria-label="INIT 첫 페이지로"><svg viewBox="0 0 69 23.7" aria-hidden="true"><use href="#logo"/></svg></a>
+  <ul>
+    <li><a href="index.html" data-back>← 돌아가기</a></li>
+    <li><a href="notice.html">공지</a></li>
+    <li><a href="ideas.html" class="active" aria-current="page">아이디어</a></li>
+  </ul>
+  <button class="theme" id="theme" aria-label="어두운 화면으로 전환">◐</button>
+</header>
+
+<main>
+  <!-- 팀원만 들어오는 공간. 글은 팀 비공개 저장소에 저장된다 (space.js의 CONFIG.ideaRepo) -->
+  <section class="sec ideas" id="ideas" data-reveal aria-labelledby="ideasHeading">
+    <div class="sec-head">
+      <div><h1 id="ideasHeading">아이디어</h1><p>떠오른 생각을 바로 적어 두고, 관심이 모이는 주제를 그림으로 봅니다.</p></div>
+      <div class="id-me" id="idMe" hidden><span><b id="idWho"></b> 님으로 접속 중</span><button class="more" id="idRefresh" type="button">새로고침</button><button class="more" id="idOut" type="button">나가기</button></div>
+    </div>
+
+    <div class="id-gate" id="idGate">
+      <div class="id-gate-copy">
+        <h3>팀원만 들어오는 공간입니다</h3>
+        <p>갑자기 떠오른 생각을 한 줄로 남기고, 서로 관심을 표시합니다. 관심이 많이 모인 주제일수록 그림에서 크게 보입니다. 글은 팀 비공개 저장소에만 저장됩니다.</p>
+        <svg class="id-gate-art" viewBox="0 0 420 150" aria-hidden="true">
+          <line x1="96" y1="78" x2="38" y2="42"/><line x1="96" y1="78" x2="52" y2="122"/><line x1="96" y1="78" x2="170" y2="40"/><line x1="96" y1="78" x2="236" y2="92"/>
+          <line x1="236" y1="92" x2="170" y2="40"/><line x1="236" y1="92" x2="296" y2="38"/><line x1="236" y1="92" x2="288" y2="130"/><line x1="350" y1="84" x2="296" y2="38"/><line x1="350" y1="84" x2="394" y2="118"/>
+          <circle class="a" cx="96" cy="78" r="26"/><circle class="a" cx="236" cy="92" r="19"/><circle class="a" cx="350" cy="84" r="12"/>
+          <circle class="b" cx="38" cy="42" r="8"/><circle class="b" cx="52" cy="122" r="6"/><circle class="b" cx="170" cy="40" r="10"/><circle class="b" cx="296" cy="38" r="7"/><circle class="b" cx="288" cy="130" r="6"/><circle class="b" cx="394" cy="118" r="5"/>
+        </svg>
+      </div>
+      <form class="id-gate-form" id="idGateForm" autocomplete="off">
+        <label for="idToken">GitHub 토큰</label>
+        <input class="id-input" type="password" id="idToken" autocomplete="off" spellcheck="false" placeholder="ghp_… 또는 github_pat_…">
+        <label class="nt-check"><input type="checkbox" id="idRemember"> 이 기기에서 계속 로그인</label>
+        <button class="id-btn" type="submit">들어가기</button>
+        <p class="id-msg" id="idGateMsg" role="alert"></p>
+        <details class="id-help">
+          <summary>토큰은 어떻게 만드나요</summary>
+          <ol>
+            <li>GitHub에 로그인한 뒤 <a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=INIT%20ideas" target="_blank" rel="noopener">토큰 만들기 화면</a>을 엽니다.</li>
+            <li>권한은 repo 하나만 고르고, 만료 기간을 정해 만듭니다.</li>
+            <li>만들어진 토큰을 복사해 위 칸에 붙여 넣습니다.</li>
+          </ol>
+          <p style="margin-top:8px">토큰은 이 브라우저에만 보관하고 GitHub로만 보냅니다. "계속 로그인"을 켜지 않으면 창을 닫을 때 지워집니다.</p>
+        </details>
+      </form>
+    </div>
+
+    <div class="id-app" id="idApp" hidden>
+      <form class="id-new" id="idNew" autocomplete="off">
+        <input class="id-input" id="idNewTitle" maxlength="200" placeholder="지금 떠오른 생각을 한 줄로" aria-label="아이디어 한 줄">
+        <input class="id-input" id="idNewTags" list="idTagList" placeholder="주제 (쉼표로 구분: 헬스케어, AI)" aria-label="주제">
+        <datalist id="idTagList"></datalist>
+        <button class="more" id="idNewMore" type="button" aria-expanded="false">자세히 쓰기</button>
+        <button class="id-btn" type="submit">남기기</button>
+        <textarea class="id-area" id="idNewBody" rows="4" hidden placeholder="배경이나 근거, 해 보고 싶은 것을 적어 주세요. [[다른 아이디어 제목]]으로 서로 잇고, #주제 로 주제를 붙일 수 있습니다." aria-label="자세한 내용"></textarea>
+        <p class="id-msg" id="idNewMsg" role="status"></p>
+      </form>
+      <div class="id-board">
+        <div class="id-graph">
+          <svg id="idSvg" role="img" aria-label="주제와 아이디어가 이어진 그림. 같은 내용을 옆 목록에서 볼 수 있습니다."></svg>
+          <p class="id-void" id="idVoid">아직 아이디어가 없습니다.<br>위 칸에 첫 생각을 적어 보세요.</p>
+          <div class="id-graph-tools"><button class="fit" id="idFit" type="button">전체 보기</button><button id="idZoomOut" type="button" aria-label="축소">−</button><button id="idZoomIn" type="button" aria-label="확대">+</button></div>
+          <p class="id-hint" id="idHint"><i>주제</i><i class="idea">아이디어</i><span>원이 클수록 관심이 많이 모였습니다</span></p>
+        </div>
+        <aside class="id-side" aria-label="주제와 아이디어 목록">
+          <div class="id-topics"><h3>관심이 모이는 주제</h3><ul id="idTopics"></ul></div>
+          <div class="id-listwrap">
+            <div class="id-listhead">
+              <h3><span id="idListLabel" style="color:inherit;font-weight:inherit;margin:0">아이디어</span><span id="idCount"></span></h3>
+              <div id="idSort" role="group" aria-label="정렬"><button class="tf-btn" type="button" data-sort="hot" aria-pressed="true">관심순</button><button class="tf-btn" type="button" data-sort="new" aria-pressed="false">최신순</button></div>
+            </div>
+            <ul class="id-list" id="idList"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="sub-foot"><span>© 2026 INIT</span><a href="index.html" data-back>INIT 첫 페이지로 돌아가기</a></footer>
+
+<dialog class="profile idea-dlg" id="ideaDialog" aria-labelledby="idTitle">
+  <button class="pf-close" id="idClose" type="button" aria-label="아이디어 닫기">✕</button>
+  <div class="idd-body" id="iddBody"></div>
+</dialog>
+
+<script src="space.js" defer></script>
+</body>
+</html>
