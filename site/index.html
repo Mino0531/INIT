@@ -433,7 +433,7 @@
   </section>
 
   <section class="sec" id="work" data-reveal aria-labelledby="workHeading">
-    <div class="sec-head"><h2 id="workHeading">작업물</h2><p>수상과 현장 검증을 거친 대표 프로젝트 · 눌러서 상세 보기</p></div>
+    <div class="sec-head"><h2 id="workHeading">작업물</h2><p>수상과 현장 검증을 거친 대표 프로젝트 · <button class="more" id="workOpen" type="button" aria-haspopup="dialog">눌러서 상세 보기</button></p></div>
     <div class="work-grid" id="workGrid"></div>
   </section>
 
@@ -846,6 +846,14 @@
     if (ev.detail > 0) { quiet(btn); quiet(document.getElementById('wdClose')); }
     wdDlg.showModal();
   });
+  // 제목 옆 "눌러서 상세 보기" 글자도 눌린다: 첫 프로젝트부터 열고, 창 안에서 이전·다음으로 넘긴다
+  var workOpen = document.getElementById('workOpen');
+  workOpen.addEventListener('click', function (ev) {
+    fillWork(0);
+    if (ev.detail > 0) { quiet(workOpen); quiet(document.getElementById('wdClose')); }
+    wdDlg.showModal();
+  });
+  workOpen.addEventListener('blur', function () { if (!wdDlg.open) loud(workOpen); });
   document.getElementById('wdMembers').addEventListener('click', function (ev) {
     var btn = ev.target.closest('.wd-member-btn');
     if (!btn) return;
